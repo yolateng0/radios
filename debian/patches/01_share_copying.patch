@@ -1,0 +1,17 @@
+Patch to install the share docs with the Debian's way and avoid
+troubles with the structure file.	
+Index: radiotray-0.5.1/setup.py
+===================================================================
+--- radiotray-0.5.1.orig/setup.py	2010-05-06 01:29:30.000000000 -0500
++++ radiotray-0.5.1/setup.py	2010-05-06 01:30:16.000000000 -0500
+@@ -88,8 +88,8 @@
+       ('share/applications', glob.glob('data/images/*.png')),
+       ('share/applications', glob.glob('data/images/*.gif')),
+       ('share/applications', glob.glob('data/*.desktop')),
+-      ('share/doc/radiotray-%s' % APPVERSION,
+-          ['AUTHORS', 'CONTRIBUTORS', 'COPYING', 'NEWS', 'README']),
++#      ('share/doc/radiotray-%s' % APPVERSION,
++#          ['AUTHORS', 'CONTRIBUTORS', 'COPYING', 'NEWS', 'README']),
+       ('share/radiotray/images', glob.glob('data/images/*.png')),
+       ('share/radiotray/images', glob.glob('data/images/*.gif')),
+       ('share/pixmaps', glob.glob('data/images/*.png')),

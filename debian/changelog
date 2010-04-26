@@ -1,0 +1,10 @@
+radiotray (0.5.1-1) unstable; urgency=low
+
+  * Initial release (Closes: #579182)
+  * Created manpage.
+  * debian/patches/01_share_copying.patch: Added.
+    + This allow install the share docs with the Debian's way.
+  * debian/patches/02_desktop_file.patch: Added.
+    + This allow fix the upstream author's desktop-entry.
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Sun, 25 Apr 2010 22:59:32 -0500
