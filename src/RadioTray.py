@@ -19,17 +19,20 @@
 ##########################################################################
 from ConsoleLog import ConsoleLog
 from XmlDataProvider import XmlDataProvider
+from XmlConfigProvider import XmlConfigProvider
 from AudioPlayerGStreamer import AudioPlayerGStreamer
 from SysTray import SysTray
 from StateMediator import StateMediator
 from Notification import Notification
+from DbusFacade import DbusFacade
 import os
 from shutil import move, copy2
-from lib.common import APPDIRNAME, USER_CFG_PATH, CFG_NAME, OLD_USER_CFG_PATH, DEFAULT_RADIO_LIST
+from lib.common import APPDIRNAME, USER_CFG_PATH, CFG_NAME, OLD_USER_CFG_PATH, DEFAULT_RADIO_LIST, OPTIONS_CFG_NAME, DEFAULT_CONFIG_FILE
+import mpris
 
 class RadioTray(object):
 
-    def __init__(self):
+    def __init__(self, url=None):
 
         # load configuration
         self.loadConfiguration()
@@ -44,8 +47,12 @@ class RadioTray(object):
         self.provider = XmlDataProvider(self.filename)
         self.provider.loadFromFile()
 
+        # load config data provider and initializes it
+        self.cfg_provider = XmlConfigProvider(self.cfg_filename)
+        self.cfg_provider.loadFromFile()
+
         # mediator
-        self.mediator = StateMediator(self.provider, notification)
+        self.mediator = StateMediator(self.provider, self.cfg_provider, notification)
 
         # load audio player
         self.audio = AudioPlayerGStreamer(self.mediator, self.log)
@@ -57,6 +64,13 @@ class RadioTray(object):
         self.mediator.setAudioPlayer(self.audio)
         self.mediator.setSystray(self.systray)
 
+        # start dbus facade
+        dbus = DbusFacade(self.provider, self.mediator)
+        dbus_mpris = mpris.RadioTrayMpris(self.provider, self.mediator)
+
+        if(url != None):
+            self.mediator.playUrl(url)
+
         # start app
         self.systray.run()
 
@@ -64,12 +78,15 @@ class RadioTray(object):
     def loadConfiguration(self):
         print "Loading configuration..."
 
-        if not os.path.isdir(USER_CFG_PATH):
+        if not os.path.exists(USER_CFG_PATH):
             print "user's directory created"
             os.mkdir(USER_CFG_PATH)
 
         self.filename = os.path.join(USER_CFG_PATH, CFG_NAME)
         print self.filename
+
+        self.cfg_filename = os.path.join(USER_CFG_PATH, OPTIONS_CFG_NAME)
+        print self.cfg_filename
 
         if(os.access(self.filename, os.R_OK|os.W_OK) == False):
 
@@ -83,6 +100,10 @@ class RadioTray(object):
 
             else:
                 copy2(DEFAULT_RADIO_LIST, self.filename)
+
+        if(os.access(self.cfg_filename, os.R_OK|os.W_OK) == False):
+
+            copy2(DEFAULT_CONFIG_FILE, self.cfg_filename)
 
 if __name__ == "__main__":
         radio = RadioTray()

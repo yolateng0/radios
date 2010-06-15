@@ -33,7 +33,7 @@ class AudioPlayerGStreamer:
         self.playlist = []
 
         # init player
-        self.player = gst.element_factory_make("playbin", "player")
+        self.player = gst.element_factory_make("playbin2", "player")
         fakesink = gst.element_factory_make("fakesink", "fakesink")
         self.player.set_property("video-sink", fakesink)
         bus = self.player.get_bus()
@@ -42,23 +42,49 @@ class AudioPlayerGStreamer:
 
 
     def start(self, uri):
-        self.playlist = self.decoder.extractStream(uri)
-        self.playNextStream()
+
+        urlInfo = self.decoder.getMediaStreamInfo(uri)
+
+        if(urlInfo is not None and urlInfo.isPlaylist()):
+            self.playlist = self.decoder.getPlaylist(urlInfo)
+            print self.playlist
+            self.playNextStream()
+
+        elif(urlInfo is not None and urlInfo.isPlaylist() == False):
+            self.playlist = [uri]
+            self.playNextStream()
+
+        else:            
+            self.mediator.stop()
+
 
     def playNextStream(self):
         if(len(self.playlist) > 0):
             stream = self.playlist.pop(0)
             print "Play " + stream
-            self.player.set_property("uri", stream)
-            self.player.set_state(gst.STATE_PLAYING)
+
+            urlInfo = self.decoder.getMediaStreamInfo(stream)
+            if(urlInfo is not None and urlInfo.isPlaylist() == False):
+                self.player.set_property("uri", stream)
+                self.player.set_state(gst.STATE_PLAYING)
+            elif(urlInfo is not None and urlInfo.isPlaylist()):
+                self.playlist = self.decoder.getPlaylist(urlInfo) + self.playlist
+                self.playNextStream()
         else:
             self.stop()
             self.mediator.notifyStopped()
+        self.mediator.updateVolume(self.player.get_property("volume"))
 
     def stop(self):
         self.player.set_state(gst.STATE_NULL)
 
+    def volume_up(self, volume_increment):   
+        self.player.set_property("volume", min(self.player.get_property("volume") + volume_increment, 1.0))
+        self.mediator.updateVolume(self.player.get_property("volume"))
 
+    def volume_down(self, volume_increment):
+        self.player.set_property("volume", max(self.player.get_property("volume") - volume_increment, 0.0))
+        self.mediator.updateVolume(self.player.get_property("volume"))
 
     def on_message(self, bus, message):
         t = message.type
@@ -82,13 +108,15 @@ class AudioPlayerGStreamer:
 
             if newstate == gst.STATE_PLAYING:
                 self.mediator.notifyPlaying()
-            elif newstate == gst.STATE_NULL:
-                self.mediator.notifyStopped()
+            #elif newstate == gst.STATE_NULL:
+                #self.mediator.notifyStopped()
 
         elif t == gst.MESSAGE_TAG:
 
            taglist = message.parse_tag()
            for key in taglist.keys():
+           	if (key == 'bitrate'):
+            		self.mediator.bitrate = taglist[key]
            	if (key == 'title'):
                 	print "TITLE: " + taglist[key]
             		self.mediator.notifySong(taglist[key])

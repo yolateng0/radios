@@ -24,7 +24,17 @@ class M3uPlaylistDecoder:
     def __init__(self):
         print "M3U playlist decoder"
 
-    def extractStream(self,  url):
+    def isStreamValid(self, contentType, firstBytes):
+
+        if('audio/mpegurl' in contentType or 'audio/x-mpegurl' in contentType):
+            print 'Stream is readable by M3U Playlist Decoder'
+            return True
+        else:
+            return False
+
+
+
+    def extractPlaylist(self,  url):
         print "Downloading playlist..."
 
         req = urllib2.Request(url)
@@ -35,7 +45,7 @@ class M3uPlaylistDecoder:
         print "Playlist downloaded"
         print "Decoding playlist..."
 
-        lines = str.split("\n")
+        lines = str.splitlines()
         playlist = []
 
         for line in lines:

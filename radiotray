@@ -5,11 +5,11 @@ from os.path import dirname, join, pardir
 
 try:
 	from radiotray import radiotray
-except:
+except ImportError:
 	basedir = os.path.dirname(os.path.realpath(__file__))
 	workdir = join(basedir,'src')
 	sys.path.insert(0, workdir)
 	os.chdir(workdir)
 	import radiotray 
 	
-radiotray.main()
+radiotray.main(sys.argv[1:])

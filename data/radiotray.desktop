@@ -1,10 +1,7 @@
 [Desktop Entry]
-Version=0.5.1
 Name=Radio Tray
-Comment=A simple yet powerful streaming music player
 Terminal=false
 Exec=radiotray
 Icon=radiotray
 Type=Application
 Categories=AudioVideo;Audio;Player;GTK;
-X-GNOME-Gettext-Domain=radiotray
