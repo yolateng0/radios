@@ -70,7 +70,7 @@ class StreamDecoder:
             contentType = metadata["Content-Type"]
             print "Content-Type: " + contentType
 
-        except Exception as e:
+        except Exception, e:
             print "Couldn't read content-type. Maybe direct stream..."
             print e
             return UrlInfo(url, False, None)
