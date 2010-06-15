@@ -7,7 +7,7 @@ from xdg.BaseDirectory import xdg_data_home
 try:
     from defs import *
 except:
-    APPVERSION = "0.5.1"
+    APPVERSION = "0.6"
     datadir = "/usr/share"
 
 # Application info
@@ -23,6 +23,8 @@ AUTHORS = [
     "Carlos Ribeiro <carlosmribeiro1@gmail.com>",
     _('Contributors:'),
     'Og Maciel <ogmaciel@gnome.com>',
+    'Ed Bruck <ed.bruck1@gmail.com>',
+    'Behrooz Shabani <behrooz@rock.com>',
 ]
 
 ARTISTS = []
@@ -57,12 +59,15 @@ APP_ICON_CONNECT = os.path.join(IMAGE_PATH, 'radiotray_connecting.gif')
 
 # Config info
 CFG_NAME = 'bookmarks.xml'
+OPTIONS_CFG_NAME = 'config.xml'
 USER_CFG_PATH =  os.path.join(xdg_data_home, APPDIRNAME)
 OLD_USER_CFG_PATH = os.environ['HOME'] + "/.radiotray/"
 
-if os.path.exists(os.path.abspath('../data/')):
-    DEFAULT_CFG_PATH = os.path.abspath('../data/')
+REL_CFG_DIR = os.path.abspath('../data/')
+if os.path.exists(os.path.join(REL_CFG_DIR, CFG_NAME)):
+    DEFAULT_CFG_PATH = REL_CFG_DIR
 else:
     DEFAULT_CFG_PATH = '%s/%s/' % (datadir, APPDIRNAME)
 
 DEFAULT_RADIO_LIST = os.path.join(DEFAULT_CFG_PATH, CFG_NAME)
+DEFAULT_CONFIG_FILE = os.path.join(DEFAULT_CFG_PATH, OPTIONS_CFG_NAME)

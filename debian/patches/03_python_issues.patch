@@ -1,0 +1,27 @@
+Index: radiotray-0.6/radiotray
+Patch to fix some python's issues like warnings and errors
+===================================================================
+--- radiotray-0.6.orig/radiotray	2010-06-13 19:02:28.000000000 -0500
++++ radiotray-0.6/radiotray	2010-06-13 19:03:06.000000000 -0500
+@@ -5,7 +5,7 @@
+ 
+ try:
+ 	from radiotray import radiotray
+-except:
++except ImportError:
+ 	basedir = os.path.dirname(os.path.realpath(__file__))
+ 	workdir = join(basedir,'src')
+ 	sys.path.insert(0, workdir)
+Index: radiotray-0.6/src/StreamDecoder.py
+===================================================================
+--- radiotray-0.6.orig/src/StreamDecoder.py	2010-06-13 19:00:44.000000000 -0500
++++ radiotray-0.6/src/StreamDecoder.py	2010-06-13 19:01:28.000000000 -0500
+@@ -70,7 +70,7 @@
+             contentType = metadata["Content-Type"]
+             print "Content-Type: " + contentType
+ 
+-        except Exception as e:
++        except Exception, e:
+             print "Couldn't read content-type. Maybe direct stream..."
+             print e
+             return UrlInfo(url, False, None)

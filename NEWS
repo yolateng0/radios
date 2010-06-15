@@ -1,3 +1,21 @@
+Radio Tray 0.6 - 11/06/2010
+=============================
+
+* Updated translations
+* Added volume control by using the mouse scrollwheel and corresding information on the tooltip
+* Added DBus interface
+* Fixed several small bugs
+* Added separators to radio menu
+* Added support for playing directly by URL, via DBus
+* Added XSPF playlist format support
+* Added MPRIS support to DBus interface
+* Added keyboard media keys support
+* Added ASF playlist format
+* Improved playlist decoding
+* Added RAM playlist support
+* Added configuration file
+
+
 Radio Tray 0.5.1 - 11/04/2010
 =============================
 

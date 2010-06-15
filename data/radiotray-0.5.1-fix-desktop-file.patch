@@ -1,0 +1,20 @@
+diff -up radiotray-0.5.1/data/radiotray.desktop.orig radiotray-0.5.1/data/radiotray.desktop
+--- radiotray-0.5.1/data/radiotray.desktop.orig	2010-04-14 10:14:29.898783690 -0400
++++ radiotray-0.5.1/data/radiotray.desktop	2010-04-14 10:15:31.884957514 -0400
+@@ -1,13 +1,9 @@
+ [Desktop Entry]
+-Version=0.5.1
+-Encoding=UTF-8
+ Name=Radio Tray
+-_GenericName=Streaming music player
+-_X-GNOME-FullName=Streaming music player
+-_Comment=A simple yet powerful streaming music player
+-Terminal=false
++GenericName=Streaming music player
++Comment=A simple yet powerful streaming music player
+ Exec=radiotray
+ Icon=radiotray
+ Type=Application
++Terminal=false
+ Categories=AudioVideo;Audio;Player;GTK;
+-X-GNOME-Gettext-Domain=radiotray
