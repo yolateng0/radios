@@ -50,7 +50,7 @@ class StreamDecoder:
         myHeaders = {'Range':'bytes=0-20'}
         req = urllib2.Request(url, headers=myHeaders)
         try:
-            f = urllib2.urlopen(req, timeout=40)
+            f = urllib2.urlopen(req)
 
         except urllib2.URLError, e:
             print "No radio stream found for %s" % url
