@@ -28,7 +28,7 @@ from UrlInfo import UrlInfo
 
 class StreamDecoder:
 
-    def __init__(self):
+    def __init__(self, cfg_provider):
         plsDecoder = PlsPlaylistDecoder()
         m3uDecoder = M3uPlaylistDecoder()
         asxDecoder = AsxPlaylistDecoder()
@@ -36,9 +36,23 @@ class StreamDecoder:
         asfDecoder = AsfPlaylistDecoder()
         ramDecoder = RamPlaylistDecoder()
         
-        self.decoders = [plsDecoder, m3uDecoder, asxDecoder, asfDecoder, xspfDecoder, ramDecoder]
+        self.decoders = [plsDecoder, asxDecoder, asfDecoder, xspfDecoder, ramDecoder, m3uDecoder]
 
-    
+        self.url_timeout = None
+
+        try:
+            self.url_timeout = cfg_provider.getConfigValue("url_timeout")
+            if (self.url_timeout == None):
+                print "Couldn't find url_timeout configuration"
+                self.url_timeout = 2000
+                cfg_provider.setConfigValue("url_timeout", str(self.url_timeout))
+        except Exception, e:
+            print "Couldn't find url_timeout configuration"
+            self.url_timeout = 2000
+            cfg_provider.setConfigValue("url_timeout", str(self.url_timeout))
+
+        print "Using url timeout = " + str(self.url_timeout)
+
 
     def getMediaStreamInfo(self, url):
 
@@ -47,10 +61,9 @@ class StreamDecoder:
             return UrlInfo(url, False, None)
 
         print "Requesting stream... " + url
-        myHeaders = {'Range':'bytes=0-20'}
-        req = urllib2.Request(url, headers=myHeaders)
+        req = urllib2.Request(url)
         try:
-            f = urllib2.urlopen(req, timeout=40)
+            f = urllib2.urlopen(req, timeout=float(self.url_timeout))
 
         except urllib2.URLError, e:
             print "No radio stream found for %s" % url
@@ -60,19 +73,18 @@ class StreamDecoder:
             return None
 
         metadata = f.info()
-        firstbytes = f.read(20)
-        print "##>"+firstbytes+"<##"
-
+        firstbytes = f.read(500)
         f.close()
-        print "Metadata obtained..."
-
-        try:
+        
+        try:            
+            print "Metadata obtained..."
             contentType = metadata["Content-Type"]
             print "Content-Type: " + contentType
+            
 
-        except Exception as e:
+        except Exception, e:
             print "Couldn't read content-type. Maybe direct stream..."
-            print e
+            print "Error: ",e
             return UrlInfo(url, False, None)
 
         for decoder in self.decoders:

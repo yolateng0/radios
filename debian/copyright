@@ -1,6 +1,6 @@
 This work was packaged for Debian by:
 
-    Elías Alejandro Año Mendoza <ealmdz@gmail.com> on Sat, 12 Jun 2010 09:02:32 -0500
+    Elías Alejandro Año Mendoza <ealmdz@gmail.com> on Fri, 19 Nov 2010 17:50:22 -0500
 
 It was downloaded from:
 
@@ -17,7 +17,6 @@ Copyright:
     Copyright (C) 2010 Carlos Arenas <carlos.arenass@gmail.com>
     Copyright (C) 2010 Alexandre Franke <alexandre.franke@gmail.com>
     Copyright (C) 2010 Ankit Patel <ankit@redhat.com>
-    Copyright (C) 2010 LGB Z
     Copyright (C) 2010 Daniele Napolitano <dnax88@gmail.com>
     Copyright (C) 2010 Vilmantas Ramonas <vilmantasr@gmail.com>
     Copyright (C) 2010 JarekMk <JarekMk@gmail.com>
@@ -26,15 +25,20 @@ Copyright:
     Copyright (C) 2010 Daniel Nylander <po@danielnylander.se>
     Copyright (C) 2010 Mehmet Nur Olcay <mnurolcay@gmail.com>
     Copyright (C) 2010 Yarema aka Knedlyk <yupadmin@gmail.com>
-    
-    Radio Tray icon is realeased under GPL-3
+    Copyright (C) 2010 Free Software Foundation, Inc.
+    Copyright (C) 2010 behrooz shabani (everplays) <behrooz@rock.com>
+    Copyright (C) 2010 Edward G. Bruck <ed.bruck1@gmail.com>
+    Copyright (C) 2010 Gábor Lénárt <lgb@lgb.hu>
+
+    Radio Tray icon is realeased under GPL-3 and made by WooThemes
     http://www.woothemes.com/2009/02/wp-woothemes-ultimate-icon-set-first-release/
 
 License:
 
     This software comes under the GPL version 1 of the License, or (at your option) any later version,
     please reference /usr/share/common-licenses.
-	
+
+
 		    GNU GENERAL PUBLIC LICENSE
 		     Version 1, February 1989
 
@@ -224,8 +228,9 @@ TO LOSS OF DATA OR DATA BEING RENDERED INACCURATE OR LOSSES SUSTAINED BY
 YOU OR THIRD PARTIES OR A FAILURE OF THE PROGRAM TO OPERATE WITH ANY OTHER
 PROGRAMS), EVEN IF SUCH HOLDER OR OTHER PARTY HAS BEEN ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGES.
-    
+
+
 The Debian packaging is:
 
-    Copyright (C) 2010 Elías Alejandro Año Mendoza <ealmdz@gmail.com> and is licensed under the GPL version 1 of the License, or (at your option) any later version.
-
+    Copyright (C) 2010 Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+and is licensed under the GPL version 1, or (at your option) any later version.
