@@ -26,10 +26,10 @@ from StreamDecoder import StreamDecoder
 
 class AudioPlayerGStreamer:
 
-    def __init__(self, mediator, log):
+    def __init__(self, mediator, cfg_provider, log):
         self.mediator = mediator
         self.log = log
-        self.decoder = StreamDecoder()
+        self.decoder = StreamDecoder(cfg_provider)
         self.playlist = []
 
         # init player
@@ -70,6 +70,8 @@ class AudioPlayerGStreamer:
             elif(urlInfo is not None and urlInfo.isPlaylist()):
                 self.playlist = self.decoder.getPlaylist(urlInfo) + self.playlist
                 self.playNextStream()
+            elif(urlInfo is None):
+                self.playNextStream()
         else:
             self.stop()
             self.mediator.notifyStopped()
@@ -97,6 +99,8 @@ class AudioPlayerGStreamer:
             self.log.log("Received MESSAGE_ERROR")
             self.player.set_state(gst.STATE_NULL)
             err, debug = message.parse_error()
+            print err
+            print debug
 
             if(len(self.playlist)>0):
                 self.playNextStream()
@@ -114,11 +118,24 @@ class AudioPlayerGStreamer:
         elif t == gst.MESSAGE_TAG:
 
            taglist = message.parse_tag()
+           title = None
+           artist = None
+
            for key in taglist.keys():
            	if (key == 'bitrate'):
             		self.mediator.bitrate = taglist[key]
+                if (key == 'artist'):
+                        print "ARTIST: " + taglist[key]
+                        artist = taglist[key]
            	if (key == 'title'):
                 	print "TITLE: " + taglist[key]
-            		self.mediator.notifySong(taglist[key])
+            		title = taglist[key]
+                
+           if artist and title:
+               self.mediator.notifySong(artist + " - " + title)
+           elif title:
+               self.mediator.notifySong(title)
+           elif artist:
+               self.mediator.notifySong(artist)
 
         return True
