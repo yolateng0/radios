@@ -58,7 +58,7 @@ class RadioTray(object):
         self.audio = AudioPlayerGStreamer(self.mediator, self.cfg_provider, self.log)
 
         # load gui
-        self.systray = SysTray(self.mediator, self.provider, self.log)
+        self.systray = SysTray(self.mediator, self.provider, self.log, self.cfg_provider)
 
         # config mediator
         self.mediator.setAudioPlayer(self.audio)
@@ -69,7 +69,10 @@ class RadioTray(object):
         dbus_mpris = mpris.RadioTrayMpris(self.provider, self.mediator)
 
         if(url != None):
-            self.mediator.playUrl(url)
+            if (url == "--resume"):
+                self.mediator.playLast()                
+            else:
+                self.mediator.playUrl(url)
 
         # start app
         self.systray.run()
