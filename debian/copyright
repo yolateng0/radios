@@ -1,10 +1,134 @@
-Format: http://dep.debian.net/deps/dep5
+Format: http://anonscm.debian.org/viewvc/dep/web/deps/dep5.mdwn?view=co&revision=174
 Upstream-Name: radiotray
-Source: http://radiotray.sourceforge.net/
 Upstream-Contact: Carlos Ribeiro <carlosmribeiro1@gmail.com>
+Source: http://radiotray.sourceforge.net/
 
 Files: *
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
+Copyright: 2009-2011 Carlos Ribeiro <carlosmribeiro1@gmail.com>
+License: GPL-1+
+
+Files: data/images/radiotray.png
+Copyright: 2009, WooThemes
+License: GPL-3+
+Comment: Radio Tray icon was made by WooThemes
+ http://www.woothemes.com/2009/02/wp-woothemes-ultimate-icon-set-first-release/
+
+Files: src/mpris.py
+Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
+License: GPL-3+
+
+Files: src/mpris_root.py
+Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
+License: GPL-3+
+
+Files: src/mpris_tracklist.py
+Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
+License: GPL-3+
+
+Files: src/XmlDataProvider.py
+Copyright: 2010, Edward G. Bruck <ed.bruck1@gmail.com>
+           2009, Carlos Ribeiro
+License: GPL-1+
+
+Files: po/ca.po
+Copyright: 2011, Dani Solà <wildboy4@hotmail.com>
+License: GPL-1+
+
+Files: po/cs.po
+Copyright: 2011, Jan Hrdina <jan.hrdka@gmail.com>
+           2011, Martin Lukeš <martin.meridius@gmail.com>
+License: GPL-1+
+
+Files: po/de.po
+Copyright: 2011, memi <memi@gmx.net>,
+           2011, Vinzenz Vietzke <vinz@fedoraproject.org>
+License: GPL-1+
+
+Files: po/el.po
+Copyright: 2011, Dimitris Glezos <glezos@indifex.com>
+License: GPL-1+
+
+Files: po/es.po
+Copyright: 2011, Bernardo Miguel Savone <bmsavone@gmail.com>
+License: GPL-1+
+
+Files: po/es_MX.po
+Copyright: 2011, geppettvs  <geppettvs@geppettvs.x10.mx>
+           2011, Ricardo A. Hermosilla Carrillo <ra.hermosillac@gmail.com>
+License: GPL-1+
+
+Files: po/et.po
+Copyright: 2011, Kasutaja <kasutaja@kasutaja-desktop>
+           2011, Valdur Kana <valdur55@gmail.com>
+License: GPL-1+
+
+Files: po/fi.po
+Copyright: 2011, tp_master <muu_posti@hotmail.com>
+License: GPL-1+
+
+Files: po/gl.po
+Copyright: 2011, pikamoku <pikamoku@gmail.com>
+License: GPL-1+
+
+Files: po/he.po
+Copyright: 2011, Ariel Nemtzov <reldude84@gmail.com>
+License: GPL-1+
+
+Files: po/hu.po
+Copyright: 2011, Attila Zsigmond <spammy@freemail.hu>
+License: GPL-1+
+
+Files: po/it.po
+Copyright: 2011, Bernardo Miguel Savone <bmsavone@gmail.com>
+           2011, Daniele Napolitano <dnax88@gmail.com>
+License: GPL-1+
+
+Files: po/ko.po
+Copyright: 2011, boram <boramism@gmail.com>
+License: GPL-1+
+
+Files: po/nl.po
+Copyright: 2011, sgrs <henkjan.kleinpoelhuis@hotmail.com>
+License: GPL-1+
+
+Files: po/pl.po
+Copyright: 2011, fims <msmolnik@fims.pl>
+License: GPL-1+
+
+Files: po/pt.po
+Copyright: 2011, carlosm <carlosmribeiro1@gmail.com>
+License: GPL-1+
+
+Files: po/pt_BR.po
+Copyright: 2011, Ricardo Junin <ricardoborges.jr@gmail.com>
+License: GPL-1+
+
+Files: po/ro.po
+Copyright: 2011, ygns <blackmas@gmail.com>
+           2011, CoolGoose <melipse@gmail.com>
+License: GPL-1+
+
+Files: po/ru.po
+Copyright: 2011, Alexey Ivanov <alexey.ivanes@gmail.com>
+License: GPL-1+
+
+Files: po/sl.po
+Copyright: 2011, Tadej Borovšak <tadeboro@gmail.com>
+License: GPL-1+
+
+Files: po/tr.po
+Copyright: 2011, zeugma <sunder67@hotmail.com>
+           2011, mehmet nur olcay <mnurolcay@gmail.com>
+License: GPL-1+
+
+Files: po/uk.po
+Copyright: 2011, Yarema aka Knedlyk <yupadmin@gmail.com>
+License: GPL-1+
+
+Files: debian/*
+Copyright: 2010, 2011, Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+License: GPL-1+
+
 License: GPL-1+
  This program is free software; you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -23,24 +147,6 @@ License: GPL-1+
  On Debian systems, the full text of the GNU General Public
  License version 1 can be found in the file
  `/usr/share/common-licenses/GPL-1'.
-
-File: data/images/radiotray.png
-Copyright: (C) 2009 WooThemes
-License: GPL-3+
-Comment: Radio Tray icon was made by WooThemes
- http://www.woothemes.com/2009/02/wp-woothemes-ultimate-icon-set-first-release/
-
-File: src/mpris.py
-Copyright: (C) 2010 behrooz shabani (everplays) <behrooz@rock.com>
-License: GPL-3+
-
-File: src/mpris_root.py
-Copyright: (C) 2010 behrooz shabani (everplays) <behrooz@rock.com>
-License: GPL-3+
-
-File: src/mpris_tracklist.py
-Copyright: (C) 2010 behrooz shabani (everplays) <behrooz@rock.com>
-License: GPL-3+
 
 License: GPL-3+
  This program is free software: you can redistribute it and/or modify
@@ -59,100 +165,3 @@ License: GPL-3+
  On Debian systems, the full text of the GNU General Public
  License version 3 can be found in the file
  `/usr/share/common-licenses/GPL-3'.
-
-Files: debian/*
-Copyright: (C) 2011 Elías Alejandro Año Mendoza <ealmdz@gmail.com>
-License: GPL-1+
-
-File: src/XmlDataProvider.py
-Copyright: (C) 2010 Edward G. Bruck <ed.bruck1@gmail.com>
-           (C) 2009 Carlos Ribeiro
-License: GPL-1+
-
-File: po/de.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Felix Kaechele <heffer@fedoraproject.org>
-License: GPL-1+
-
-File: po/es.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Carlos Arenas <carlos.arenass@gmail.com>
-License: GPL-1+
-
-File: po/fr.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Alexandre Franke <alexandre.franke@gmail.com>
-License: GPL-1+
-
-File: po/gu.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Ankit Patel <ankit@redhat.com>
-License: GPL-1+
-
-File: po/hu.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Gábor Lénárt <lgb@lgb.hu>
-           (C) 2010 L. Csordás <csola48@gmail.com>
-License: GPL-1+
-
-File: po/it.po
-Copyright: (C) 2010 the Free Software Fundation, Inc.
-           (C) 2010 Daniele Napolitano <dnax88@gmail.com>
-License: GPL-1+
-
-File: po/pt_BR.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Og Maciel <ogmaciel@gnome.org>
-License: GPL-1+
-
-File: po/ru.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 fayek <falk.wittwer@gmail.com>
-License: GPL-1+
-
-File: po/sk.po
-Copyright: (C) 2010 Free Software Fundation, Inc.
-           (C) 2010 Miroslav Biňas <mirek@host.sk>
-License: GPL-1+
-
-File: po/sv.po
-Copyright: (C) 2010 Free Software Fundation, Inc.
-           (C) 2010 Daniel Nylander <po@danielnylander.se>
-License: GPL-1+
-
-File: po/te.po
-Copyright: (C) 2010 Veeven <veeven@gmail.com>
-License: GPL-1+
-
-File: po/uk.po
-Copyright: (C) 2010 Yarema aka Knedlyk <yupadmin@gmail.com>
-License: GPL-1+
-
-File: po/zh_CN.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Zhang Sen <zh.jesse@gmail.com>
-License: GPL-1+
-
-File: po/zh_TW.po
-Copyright: (C) 2009, 2010 Carlos Ribeiro <carlosmribeiro1@gmail.com>
-           (C) 2010 Zhang Sen <zh.jesse@gmail.com>
-License: GPL-1+
-
-License: GPL-1+
- This program is free software; you can redistribute it and/or modify
- it under the terms of the GNU General Public License as published by
- the Free Software Foundation; either version 1, or (at your option)
- any later version.
- .
- This program is distributed in the hope that it will be useful,
- but WITHOUT ANY WARRANTY; without even the implied warranty of
- MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
- GNU General Public License for more details.
- .
- You should have received a copy of the GNU General Public License
- along with this program; if not, write to the Free Software
- Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston MA 02110-1301 USA
- .
- On Debian systems, the full text of the GNU General Public
- License version 1 can be found in the file
- `/usr/share/common-licenses/GPL-1'.
