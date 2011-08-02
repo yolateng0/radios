@@ -29,6 +29,7 @@ import os
 from shutil import move, copy2
 from lib.common import APPDIRNAME, USER_CFG_PATH, CFG_NAME, OLD_USER_CFG_PATH, DEFAULT_RADIO_LIST, OPTIONS_CFG_NAME, DEFAULT_CONFIG_FILE
 import mpris
+from GuiChooserConfiguration import GuiChooserConfiguration
 
 class RadioTray(object):
 
@@ -51,14 +52,25 @@ class RadioTray(object):
         self.cfg_provider = XmlConfigProvider(self.cfg_filename)
         self.cfg_provider.loadFromFile()
 
+        # load default config data provider and initializes it
+        self.default_cfg_provider = XmlConfigProvider(self.default_cfg_filename)
+        self.default_cfg_provider.loadFromFile()
+
         # mediator
         self.mediator = StateMediator(self.provider, self.cfg_provider, notification)
 
         # load audio player
         self.audio = AudioPlayerGStreamer(self.mediator, self.cfg_provider, self.log)
 
+        # chooser
+        if(url != None):
+            chooser = GuiChooserConfiguration()
+            gui_engine = chooser.run()
+            self.cfg_provider.setConfigValue("gui_engine", gui_engine)
+            url = None
+
         # load gui
-        self.systray = SysTray(self.mediator, self.provider, self.log, self.cfg_provider)
+        self.systray = SysTray(self.mediator, self.provider, self.log, self.cfg_provider, self.default_cfg_provider)
 
         # config mediator
         self.mediator.setAudioPlayer(self.audio)
@@ -70,7 +82,7 @@ class RadioTray(object):
 
         if(url != None):
             if (url == "--resume"):
-                self.mediator.playLast()                
+                self.mediator.playLast()
             else:
                 self.mediator.playUrl(url)
 
@@ -90,6 +102,9 @@ class RadioTray(object):
 
         self.cfg_filename = os.path.join(USER_CFG_PATH, OPTIONS_CFG_NAME)
         print self.cfg_filename
+
+        self.default_cfg_filename = DEFAULT_CONFIG_FILE
+        print self.default_cfg_filename
 
         if(os.access(self.filename, os.R_OK|os.W_OK) == False):
 
