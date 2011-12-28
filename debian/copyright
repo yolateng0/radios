@@ -66,6 +66,11 @@ Files: po/fi.po
 Copyright: 2011, tp_master <muu_posti@hotmail.com>
 License: GPL-1+
 
+Files: po/fr.po
+Copyright: 2011, Alexandre Franke <alexandre.franke@gmail.com>
+           2011, Fred Kwame <fred.ayanful@gmail.com>
+License: GPL-1+
+
 Files: po/gl.po
 Copyright: 2011, pikamoku <pikamoku@gmail.com>
 License: GPL-1+
@@ -74,8 +79,13 @@ Files: po/he.po
 Copyright: 2011, Ariel Nemtzov <reldude84@gmail.com>
 License: GPL-1+
 
+Files: po/hr.po
+Copyright: 2011, Miro  <mirozagreb@ubuntu-hr.org>
+License: GPL-1+
+
 Files: po/hu.po
 Copyright: 2011, Attila Zsigmond <spammy@freemail.hu>
+           2011, László Gyaraki <gyarakilaszlo@freemail.hu>
 License: GPL-1+
 
 Files: po/it.po
@@ -83,8 +93,18 @@ Copyright: 2011, Bernardo Miguel Savone <bmsavone@gmail.com>
            2011, Daniele Napolitano <dnax88@gmail.com>
 License: GPL-1+
 
+Files: po/ja.po
+Copyright: 2011, Masami Chikahiro <cmasa.z321@gmail.com>
+License: GPL-1+
+
 Files: po/ko.po
 Copyright: 2011, boram <boramism@gmail.com>
+License: GPL-1+
+
+Files: po/lt.po
+Copyright: 2011, Algimantas Margevičius <gymka@mail.ru>
+           2011, Algimantas Margevičius <margevicius.algimantas@gmail.com>
+           2011, ashai <arvydaspresent@gmail.com>
 License: GPL-1+
 
 Files: po/nl.po
@@ -93,6 +113,7 @@ License: GPL-1+
 
 Files: po/pl.po
 Copyright: 2011, fims <msmolnik@fims.pl>
+           2011, Daniel  <dawiddaniel@gmail.com>
 License: GPL-1+
 
 Files: po/pt.po
@@ -101,6 +122,7 @@ License: GPL-1+
 
 Files: po/pt_BR.po
 Copyright: 2011, Ricardo Junin <ricardoborges.jr@gmail.com>
+           2011, Rai Biason Toffoletto <raibtoffoletto@gmail.com>
 License: GPL-1+
 
 Files: po/ro.po
@@ -110,6 +132,13 @@ License: GPL-1+
 
 Files: po/ru.po
 Copyright: 2011, Alexey Ivanov <alexey.ivanes@gmail.com>
+           2011, evamel <evamel@tut.by>
+License: GPL-1+
+
+Files: po/sk.po
+Copyright: 2011, kybiky <kybiky@gmail.com>
+           2011, Matej Moško <matej.mosko@gmail.com>
+           2011, mirek <mirek@host.sk>
 License: GPL-1+
 
 Files: po/sl.po
@@ -119,6 +148,7 @@ License: GPL-1+
 Files: po/tr.po
 Copyright: 2011, zeugma <sunder67@hotmail.com>
            2011, mehmet nur olcay <mnurolcay@gmail.com>
+           2011, sunder67 <sunder67@hotmail.com>
 License: GPL-1+
 
 Files: po/uk.po

@@ -37,6 +37,11 @@ from lib.common import APP_ICON_ON
 from lib import utils
 from lib import i18n
 import uuid
+import logging
+
+drop_yes = ("drop_yes", gtk.TARGET_SAME_WIDGET, 0)
+drop_no = ("drop_no", gtk.TARGET_SAME_WIDGET, 0)
+
 
 class BookmarkConfiguration(object):
 
@@ -50,6 +55,8 @@ class BookmarkConfiguration(object):
         self.updateFunc = updateFunc
         self.standalone = standalone
 
+        self.log = logging.getLogger('radiotray')
+
         # get gui objects
         gladefile = utils.load_ui_file("configBookmarks.glade")
         self.wTree = gladefile
@@ -58,7 +65,9 @@ class BookmarkConfiguration(object):
         
         # edit bookmark
         self.nameEntry = self.wTree.get_object("nameEntry")
+        self.nameEntryLabel = self.wTree.get_object("label1")
         self.urlEntry = self.wTree.get_object("urlEntry")
+        self.urlEntryLabel = self.wTree.get_object("label2")
         self.config = self.wTree.get_object("editBookmark")
         self.radioGroup = self.wTree.get_object("radioGroup")
         self.radioGroupLabel = self.wTree.get_object("label8")
@@ -69,16 +78,15 @@ class BookmarkConfiguration(object):
         self.parentGroup = self.wTree.get_object("parentGroup")
         self.parentGroupLabel = self.wTree.get_object("label4")
         
-        # move to group
-        self.moveGroupDialog = self.wTree.get_object("groupMove")
-        self.currentGroupLabel = self.wTree.get_object("label7")
-        self.newGroupCombo = self.wTree.get_object("newGroup")
+        # separator move
+        self.sepMove = self.wTree.get_object("sepMove")
+        self.sepGroup = self.wTree.get_object("sepGroup")
 
         # set icon
         self.window.set_icon_from_file(APP_ICON_ON)
         self.config.set_icon_from_file(APP_ICON_ON)
-        self.moveGroupDialog.set_icon_from_file(APP_ICON_ON)
         self.configGroup.set_icon_from_file(APP_ICON_ON)
+        self.sepMove.set_icon_from_file(APP_ICON_ON)
 
         # populate list of radios
         self.load_data()
@@ -93,16 +101,18 @@ class BookmarkConfiguration(object):
         cell2 = gtk.CellRendererText()
         self.parentGroup.pack_start(cell2, True)
         self.parentGroup.add_attribute(cell2, 'text', 0)
-        
-        # config move group combo ui
-        cell3 = gtk.CellRendererText()
-        self.newGroupCombo.pack_start(cell3, True)
-        self.newGroupCombo.add_attribute(cell3, 'text', 0)
-        
+             
         # config add radio group combo ui
         cell4 = gtk.CellRendererText()
         self.radioGroup.pack_start(cell4, True)
         self.radioGroup.add_attribute(cell4, 'text', 0)
+        
+        # separator new group combo ui
+        cell3 = gtk.CellRendererText()
+        self.sepGroup.pack_start(cell3, True)
+        self.sepGroup.add_attribute(cell3, 'text', 0)
+
+
         
 
         # connect events
@@ -111,14 +121,22 @@ class BookmarkConfiguration(object):
                 "on_newSeparatorButton_clicked" : self.on_add_separator_clicked,
                 "on_editBookmarkButton_clicked" : self.on_edit_bookmark_clicked,
                 "on_delBookmarkButton_clicked" : self.on_remove_bookmark_clicked,
-                "on_moveUpButton_clicked" : self.on_moveup_bookmark_clicked,
-                "on_moveDownButton_clicked" : self.on_movedown_bookmark_clicked,
                 "on_close_clickedButton_clicked" : self.on_close_clicked,
                 "on_nameEntry_activated" : self.on_nameEntry_activated,
                 "on_urlEntry_activated" : self.on_urlEntry_activated,
-                "on_newGroupButton_clicked" : self.on_newGroupButton_clicked,
-                "on_moveToGroup_clicked" : self.on_moveToGroup_clicked}
+                "on_newGroupButton_clicked" : self.on_newGroupButton_clicked}
             self.wTree.connect_signals(self)
+
+        # enable drag and drop support
+        self.list.enable_model_drag_source(
+            gtk.gdk.BUTTON1_MASK, [drop_yes], gtk.gdk.ACTION_MOVE)
+        self.list.enable_model_drag_dest(
+            [drop_yes], gtk.gdk.ACTION_MOVE)
+        self.list.connect("drag-data-received", self.onDragDataReceived)
+        self.list.connect("drag-motion", self.onDragMotion)
+
+        # Connect row activation with bookmarks conf
+        self.list.connect("row-activated", self.on_row_activated)
 
     def load_data(self):
     
@@ -127,7 +145,102 @@ class BookmarkConfiguration(object):
         root = self.dataProvider.getRootGroup()
         self.add_group_data(root, None, treestore)
         self.list.set_model(treestore)
+
+
         
+    #drag and drop support
+    def checkSanity(self, model, source, target):
+        source_path = model.get_path(source)
+        target_path = model.get_path(target)
+        if target_path[0:len(source_path)] == source_path:
+            return False
+        else:
+            return True
+    
+    #drag and drop support
+    def checkParentability(self, model, target, drop_position):
+        if (drop_position == gtk.TREE_VIEW_DROP_INTO_OR_BEFORE
+                or drop_position == gtk.TREE_VIEW_DROP_INTO_OR_AFTER) \
+                and (model.get_value(target, 2) == self.RADIO_TYPE or model.get_value(target, 2) == self.SEPARATOR_TYPE):
+            return False
+        else:
+            return True
+
+    #drag and drop support
+    def expandToPath(self, treeview, path):
+        for i in range(len(path)):
+            treeview.expand_row(path[:i+1], open_all=False)
+
+
+    #drag and drop support
+    def copyRow(self, treeview, model, source, target, drop_position):
+    
+        source_row = model[source]
+        if drop_position == gtk.TREE_VIEW_DROP_INTO_OR_BEFORE:
+            new = model.prepend(target, source_row)
+        elif drop_position == gtk.TREE_VIEW_DROP_INTO_OR_AFTER:
+            new = model.append(target, source_row)
+        elif drop_position == gtk.TREE_VIEW_DROP_BEFORE:
+            new = model.insert_before(None, target, source_row)
+        elif drop_position == gtk.TREE_VIEW_DROP_AFTER:
+            new = model.insert_after(None, target, source_row)
+            
+        for n in range(model.iter_n_children(source)):
+            child = model.iter_nth_child(source, n)
+            self.copyRow(treeview, model, child, new,
+                                 gtk.TREE_VIEW_DROP_INTO_OR_BEFORE)
+                                 
+        source_is_expanded = treeview.row_expanded(model.get_path(source))
+        if source_is_expanded:
+            self.expandToPath(treeview, model.get_path(new))
+ 
+
+    #drag and drop support   
+    def onDragDataReceived(self, treeview, drag_context, x, y, selection_data, info, eventtime):
+
+        #check if there's a valid drop location
+        if(treeview.get_dest_row_at_pos(x, y) == None):
+            self.log.debug("Dropped into nothing")
+            return
+
+        target_path, drop_position = treeview.get_dest_row_at_pos(x, y)
+        model, source = treeview.get_selection().get_selected()
+        target = model.get_iter(target_path)
+        sourceName = model.get_value(source,1)
+        targetName = model.get_value(target,1)
+        
+        is_sane = self.checkSanity(model, source, target)
+        is_parentable = self.checkParentability(model, target, drop_position)
+        if is_sane and is_parentable:
+            self.copyRow(treeview, model, source, target, drop_position)
+            if (drop_position == gtk.TREE_VIEW_DROP_INTO_OR_BEFORE
+                or drop_position == gtk.TREE_VIEW_DROP_INTO_OR_AFTER):
+                treeview.expand_row(target_path, False)
+            drag_context.finish(True, True, eventtime)
+
+            self.dataProvider.moveToPosition(sourceName, targetName, drop_position)
+        else:
+            drag_context.finish(False, False, eventtime)
+
+    
+    #drag and drop support
+    def onDragMotion(self, treeview, drag_context, x, y, eventtime):
+        try:
+            target_path, drop_position = treeview.get_dest_row_at_pos(x, y)
+            model, source = treeview.get_selection().get_selected()
+            target = model.get_iter(target_path)
+        except:
+            return
+        is_sane = self.checkSanity(model, source, target)
+        is_parentable = self.checkParentability(model, target, drop_position)
+        if is_sane and is_parentable:
+            treeview.enable_model_drag_dest([drop_yes], gtk.gdk.ACTION_MOVE)
+        else:
+            treeview.enable_model_drag_dest([drop_no], gtk.gdk.ACTION_MOVE)
+
+
+
+
 
     def add_group_data(self, group, parent, treestore):
 
@@ -142,25 +255,11 @@ class BookmarkConfiguration(object):
             
             if (item.tag == 'bookmark'):
                 if(item.get('name').startswith('[separator')):
-                    treestore.append(iter, ['-- Separator --', item.get('name'), self.SEPARATOR_TYPE])
+                    treestore.append(iter, ['-- ' + _('Separator') + ' --', item.get('name'), self.SEPARATOR_TYPE])
                 else:
                     treestore.append(iter, [item.get('name'), item.get('name'), self.RADIO_TYPE])
             else:
                 self.add_group_data(item, iter, treestore)
-
-
-    def on_cursor_changed(self, widget):
-        #get current selected element
-        selection = self.list.get_selection()
-        (model, iter) = selection.get_selected()
-
-        if type(iter).__name__=='TreeIter':
-            selectedRadioName = model.get_value(iter,1)
-
-            if (selectedRadioName.startswith("[separator-")):
-                self.wTree.get_object("editBookmarkButton").set_sensitive(False)
-            else:
-                self.wTree.get_object("editBookmarkButton").set_sensitive(True)
 
     def on_add_separator_clicked(self, widget):
         # hack: generate a unique name
@@ -227,10 +326,24 @@ class BookmarkConfiguration(object):
 
             selectedName = model.get_value(iter,1)
             selectedType = model.get_value(iter, 2)
+            
+            liststore = gtk.ListStore(str)
+
+            for group in self.dataProvider.listGroupNames():
+                liststore.append([group])
+                self.log.debug('group found: "%s"', group)
+            
 
             if (selectedType == self.RADIO_TYPE):
+                
+                #set combo box model
+                self.radioGroup.set_model(liststore)
+
                 #get radio bookmark details
                 selectedRadioUrl = self.dataProvider.getRadioUrl(selectedName)
+                selectedRadio = self.dataProvider._radioExists(selectedName)
+                currentGroup = selectedRadio.getparent().get("name")
+                groupIndex = self.dataProvider.listGroupNames().index(currentGroup)
 
                 # populate dialog with radio information
                 self.nameEntry.set_text(selectedName)
@@ -238,8 +351,7 @@ class BookmarkConfiguration(object):
                 oldName = selectedName
                 self.config.set_title(_('Edit %s') % selectedName)
                 self.nameEntry.grab_focus()
-                self.radioGroup.hide()
-                self.radioGroupLabel.hide()
+                self.radioGroup.set_active(groupIndex)
 
                 # show dialog
                 result = self.config.run()
@@ -247,44 +359,94 @@ class BookmarkConfiguration(object):
                 if result == 2:
                     name = self.nameEntry.get_text()
                     url = self.urlEntry.get_text()
+                    index = self.radioGroup.get_active()
+                    new_group = liststore[index][0]
 
                     if len(name) > 0 and len(url) > 0:
                         if self.dataProvider.updateRadio(oldName, name, url):
                             model.set_value(iter,0,name)
                             model.set_value(iter,1,name)
+                        if new_group != currentGroup:
+                            self.dataProvider.updateElementGroup(selectedRadio, new_group)
+                            self.load_data()
                     else:
-                        print 'No radio information provided!'
+                        self.log.debug('No radio information provided!')
                 self.config.hide()
                 
             elif(selectedType == self.GROUP_TYPE):
+             
+                #set  combo box model
+                self.parentGroup.set_model(liststore)
+                
+                #get group details
+                selectedGroup = self.dataProvider._groupExists(selectedName)
+                currentGroup = selectedGroup.getparent().get("name")
+                groupIndex = self.dataProvider.listGroupNames().index(currentGroup)
                 
                 #populate dialog with group information
                 self.groupNameEntry.set_text(selectedName)
                 self.configGroup.set_title(_('Edit group'))
                 oldName = selectedName
-                
-                self.parentGroupLabel.hide()
-                self.parentGroup.hide()
+                self.parentGroup.set_active(groupIndex)
                 
                 result = self.configGroup.run()
                 if result == 2:
                     name = self.groupNameEntry.get_text()
+                    index = self.parentGroup.get_active()
+                    new_group = liststore[index][0]
+                    
                     
                     if len(name) > 0:
                         if(self.dataProvider.updateGroup(oldName, name)):
                             model.set_value(iter,0,name)
                             model.set_value(iter,1,name)
+                        if new_group != selectedName and new_group != currentGroup:
+                            self.dataProvider.updateElementGroup(selectedGroup, new_group)
+                            self.load_data()
                         else:
-                            print 'No group information provided'
+                            self.log.debug('No group information provided')
                     
                 self.configGroup.hide()
 
+            elif(selectedType == self.SEPARATOR_TYPE):
+                
+                #Set combo box model
+                self.sepGroup.set_model(liststore)
+
+                #get radio bookmark details
+                selectedRadio = self.dataProvider._radioExists(selectedName)
+                currentGroup = selectedRadio.getparent().get("name")
+                groupIndex = self.dataProvider.listGroupNames().index(currentGroup)
+                
+                # populate dialog with radio information
+                self.sepMove.set_title(_('Edit Separator'))
+                self.sepGroup.grab_focus()
+                self.sepGroup.set_active(groupIndex)
+
+                # show dialog
+                result = self.sepMove.run()
+
+                if result == 2:
+                    index = self.sepGroup.get_active()
+                    new_group = liststore[index][0]
+                    
+                    if new_group != currentGroup:
+                        self.dataProvider.updateElementGroup(selectedRadio, new_group)
+                        self.load_data()
+                    
+                self.sepMove.hide()
+            
+    def on_row_activated(self, widget, row, cell):
+      self.on_edit_bookmark_clicked(widget)
+    
+    
+    
     def on_remove_bookmark_clicked(self, widget):
 
         #get current selected element
         selection = self.list.get_selection()
         (model, iter) = selection.get_selected()
-        print type(iter).__name__
+
         if type(iter).__name__=='TreeIter':
 
             selectedRadioName = model.get_value(iter,0)
@@ -319,46 +481,6 @@ class BookmarkConfiguration(object):
                 model.remove(iter)
 
 
-    def on_moveup_bookmark_clicked(self, widget):
-
-        #get current selected element
-        selection = self.list.get_selection()
-        (model, iter) = selection.get_selected()
-
-        if type(iter).__name__=='TreeIter':
-
-            selectedRadioName = model.get_value(iter,1)
-
-            if (self.dataProvider.moveUp(selectedRadioName) == True):
-
-                path = model.get_path(iter)
-                path_size = len(path)
-                
-                index = path[path_size - 1]
-                
-                if index > 0:
-                    previous_path = path[:path_size-1]
-                    previous_path = previous_path + (index - 1,)
-                    previous = model.get_iter(previous_path )
-
-                    model.move_before(iter, previous)
-
-    def on_movedown_bookmark_clicked(self, widget):
-
-        #get current selected element
-        selection = self.list.get_selection()
-        (model, iter) = selection.get_selected()
-
-        if type(iter).__name__=='TreeIter':
-
-            selectedRadioName = model.get_value(iter,1)
-
-            if (self.dataProvider.moveDown(selectedRadioName) == True):
-
-                path = model.get_path(iter)
-                row = model[iter]
-                model.move_after(iter, row.next.iter)
-
 
     def on_close_clicked(self, widget):
 
@@ -391,7 +513,7 @@ class BookmarkConfiguration(object):
 
         for group in self.dataProvider.listGroupNames():
             liststore.append([group])
-            print "group found: " + group
+            self.log.debug('group found: "%s"', group)
             
         self.parentGroup.set_model(liststore)
             
@@ -425,72 +547,5 @@ class BookmarkConfiguration(object):
                 if self.dataProvider.addGroup(parent_group, name):
                     self.load_data()
             else:
-                print 'No group information provided!'
+                self.log.debug('No group information provided!')
         self.configGroup.hide()
-
-
-    def on_moveToGroup_clicked(self, widget):
-    
-        #get current selected element
-        selection = self.list.get_selection()
-        (model, iter) = selection.get_selected()
-
-        if type(iter).__name__=='TreeIter':
-
-            selectedName = model.get_value(iter,1)
-            selectedType = model.get_value(iter, 2)
-            
-            liststore = gtk.ListStore(str)
-
-            for group in self.dataProvider.listGroupNames():
-                liststore.append([group])
-                print "group found: " + group
-            
-            self.newGroupCombo.set_model(liststore)
-
-            if (selectedType == self.RADIO_TYPE) or (selectedType == self.SEPARATOR_TYPE):
-                #get radio bookmark details
-                selectedRadio = self.dataProvider._radioExists(selectedName)
-                currentGroup = selectedRadio.getparent().get("name")
-                
-                # populate dialog with radio information
-                self.currentGroupLabel.set_text(currentGroup)
-                if not selectedName.startswith("[separator-"):
-                    self.moveGroupDialog.set_title(_('Edit %s') % selectedName)
-                else:
-                    self.moveGroupDialog.set_title(_('Edit Separator'))
-                self.newGroupCombo.grab_focus()
-
-                # show dialog
-                result = self.moveGroupDialog.run()
-
-                if result == 2:
-                    index = self.newGroupCombo.get_active()
-                    new_group = liststore[index][0]
-                    
-                    self.dataProvider.updateElementGroup(selectedRadio, new_group)
-                    
-                self.moveGroupDialog.hide()
-                
-            elif(selectedType == self.GROUP_TYPE):
-                
-                #get group details
-                selectedGroup = self.dataProvider._groupExists(selectedName)
-                currentGroup = selectedGroup.getparent().get("name")
-                
-                #populate dialog with group information
-                self.currentGroupLabel.set_text(currentGroup)
-                self.moveGroupDialog.set_title(_('Edit %s') % selectedName)
-                self.newGroupCombo.grab_focus()
-                
-                result = self.moveGroupDialog.run()
-                if result == 2:
-                    index = self.newGroupCombo.get_active()
-                    new_group = liststore[index][0]
-                    
-                    if new_group != selectedName:
-                        self.dataProvider.updateElementGroup(selectedGroup, new_group)
-                    
-                self.moveGroupDialog.hide()
-            self.load_data()
-            
