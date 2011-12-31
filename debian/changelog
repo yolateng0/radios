@@ -1,3 +1,9 @@
+radiotray (0.6.4-1build1) precise; urgency=low
+
+  * Rebuild to drop python2.6 dependencies.
+
+ -- Matthias Klose <doko@ubuntu.com>  Sat, 31 Dec 2011 02:13:26 +0000
+
 radiotray (0.6.4-1) unstable; urgency=low
 
   * New upstream release
