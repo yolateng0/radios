@@ -1,4 +1,4 @@
-Format: http://anonscm.debian.org/viewvc/dep/web/deps/dep5.mdwn?view=co&revision=174
+Format: http://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
 Upstream-Name: radiotray
 Upstream-Contact: Carlos Ribeiro <carlosmribeiro1@gmail.com>
 Source: http://radiotray.sourceforge.net/
@@ -40,12 +40,14 @@ Copyright: 2011, Jan Hrdina <jan.hrdka@gmail.com>
 License: GPL-1+
 
 Files: po/de.po
-Copyright: 2011, memi <memi@gmx.net>,
+Copyright: 2012, Seb Hoff <transifex@sebhoff.net>
+           2011, memi <memi@gmx.net>
            2011, Vinzenz Vietzke <vinz@fedoraproject.org>
 License: GPL-1+
 
 Files: po/el.po
-Copyright: 2011, Dimitris Glezos <glezos@indifex.com>
+Copyright: 2011, yannispoulak <yannispoulak@gmail.com>
+           2011, Dimitris Glezos <glezos@indifex.com>
 License: GPL-1+
 
 Files: po/es.po
@@ -72,11 +74,13 @@ Copyright: 2011, Alexandre Franke <alexandre.franke@gmail.com>
 License: GPL-1+
 
 Files: po/gl.po
-Copyright: 2011, pikamoku <pikamoku@gmail.com>
+Copyright: 2011, Xosé M. Lama <correo.xmgz@gmail.com>
+           2011, pikamoku <pikamoku@gmail.com>
 License: GPL-1+
 
 Files: po/he.po
-Copyright: 2011, Ariel Nemtzov <reldude84@gmail.com>
+Copyright: 2011, ami7878 <ami.geva@gmail.com>
+           2011, Ariel Nemtzov <reldude84@gmail.com>
 License: GPL-1+
 
 Files: po/hr.po
@@ -86,6 +90,10 @@ License: GPL-1+
 Files: po/hu.po
 Copyright: 2011, Attila Zsigmond <spammy@freemail.hu>
            2011, László Gyaraki <gyarakilaszlo@freemail.hu>
+License: GPL-1+
+
+Files: po/id.po
+Copyright: 2012, immux <iam.immux@gmail.com>
 License: GPL-1+
 
 Files: po/it.po
@@ -112,7 +120,8 @@ Copyright: 2011, sgrs <henkjan.kleinpoelhuis@hotmail.com>
 License: GPL-1+
 
 Files: po/pl.po
-Copyright: 2011, fims <msmolnik@fims.pl>
+Copyright: 2012, soee <kontakt@soee.pl>
+           2011, fims <msmolnik@fims.pl>
            2011, Daniel  <dawiddaniel@gmail.com>
 License: GPL-1+
 
@@ -131,7 +140,8 @@ Copyright: 2011, ygns <blackmas@gmail.com>
 License: GPL-1+
 
 Files: po/ru.po
-Copyright: 2011, Alexey Ivanov <alexey.ivanes@gmail.com>
+Copyright: 2011, Dmitriy  <ravemusic85@gmail.com>
+           2011, Alexey Ivanov <alexey.ivanes@gmail.com>
            2011, evamel <evamel@tut.by>
 License: GPL-1+
 
@@ -142,7 +152,7 @@ Copyright: 2011, kybiky <kybiky@gmail.com>
 License: GPL-1+
 
 Files: po/sl.po
-Copyright: 2011, Tadej Borovšak <tadeboro@gmail.com>
+Copyright: 2011, 2012,  Tadej Borovšak <tadeboro@gmail.com>
 License: GPL-1+
 
 Files: po/tr.po
@@ -155,8 +165,12 @@ Files: po/uk.po
 Copyright: 2011, Yarema aka Knedlyk <yupadmin@gmail.com>
 License: GPL-1+
 
+Files: po/zh_CN.po
+Copyright: 2012, imysl0 <imysl@qq.com>
+License: GPL-1+
+
 Files: debian/*
-Copyright: 2010, 2011, Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+Copyright: 2010, 2011, 2012, Elías Alejandro Año Mendoza <ealmdz@gmail.com>
 License: GPL-1+
 
 License: GPL-1+
