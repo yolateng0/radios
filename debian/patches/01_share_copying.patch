@@ -1,11 +1,9 @@
-Description: radiotray by default, installs its files in a particular directory
- This patch install the share docs, with the Debian's way and avoid
- troubles with the structure file.
-
-Author: Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+Description: Install files properly under Debian
+ This patch install the share docs, with the Debian's way
+ and avoid troubles with the structure file.
 Forwarded: no
-Last-Update: 2010-11-12
-
+Author: Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+Last-Update: 2013-03-20
 
 --- radiotray-0.6.1.orig/setup.py	2010-11-19 18:16:02.000000000 -0500
 +++ radiotray-0.6.1/setup.py	2010-11-19 18:17:08.000000000 -0500

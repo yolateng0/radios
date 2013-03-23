@@ -13,164 +13,23 @@ License: GPL-3+
 Comment: Radio Tray icon was made by WooThemes
  http://www.woothemes.com/2009/02/wp-woothemes-ultimate-icon-set-first-release/
 
+Files: src/lib/common.py
+Copyright: 2009-2011, Carlos Ribeiro <carlosmribeiro1@gmail.com>
+License: GPL-3+
+
 Files: src/mpris.py
-Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
-License: GPL-3+
-
-Files: src/mpris_root.py
-Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
-License: GPL-3+
-
-Files: src/mpris_tracklist.py
+       src/mpris_root.py
+       src/mpris_tracklist.py
 Copyright: 2010, behrooz shabani (everplays) <behrooz@rock.com>
 License: GPL-3+
 
 Files: src/XmlDataProvider.py
 Copyright: 2010, Edward G. Bruck <ed.bruck1@gmail.com>
-           2009, Carlos Ribeiro
-License: GPL-1+
-
-Files: po/ca.po
-Copyright: 2011, Dani Solà <wildboy4@hotmail.com>
-License: GPL-1+
-
-Files: po/cs.po
-Copyright: 2011, Jan Hrdina <jan.hrdka@gmail.com>
-           2011, Martin Lukeš <martin.meridius@gmail.com>
-License: GPL-1+
-
-Files: po/de.po
-Copyright: 2012, Seb Hoff <transifex@sebhoff.net>
-           2011, memi <memi@gmx.net>
-           2011, Vinzenz Vietzke <vinz@fedoraproject.org>
-License: GPL-1+
-
-Files: po/el.po
-Copyright: 2011, yannispoulak <yannispoulak@gmail.com>
-           2011, Dimitris Glezos <glezos@indifex.com>
-License: GPL-1+
-
-Files: po/es.po
-Copyright: 2011, Bernardo Miguel Savone <bmsavone@gmail.com>
-License: GPL-1+
-
-Files: po/es_MX.po
-Copyright: 2011, geppettvs  <geppettvs@geppettvs.x10.mx>
-           2011, Ricardo A. Hermosilla Carrillo <ra.hermosillac@gmail.com>
-License: GPL-1+
-
-Files: po/et.po
-Copyright: 2011, Kasutaja <kasutaja@kasutaja-desktop>
-           2011, Valdur Kana <valdur55@gmail.com>
-License: GPL-1+
-
-Files: po/fi.po
-Copyright: 2011, tp_master <muu_posti@hotmail.com>
-License: GPL-1+
-
-Files: po/fr.po
-Copyright: 2011, Alexandre Franke <alexandre.franke@gmail.com>
-           2011, Fred Kwame <fred.ayanful@gmail.com>
-License: GPL-1+
-
-Files: po/gl.po
-Copyright: 2011, Xosé M. Lama <correo.xmgz@gmail.com>
-           2011, pikamoku <pikamoku@gmail.com>
-License: GPL-1+
-
-Files: po/he.po
-Copyright: 2011, ami7878 <ami.geva@gmail.com>
-           2011, Ariel Nemtzov <reldude84@gmail.com>
-License: GPL-1+
-
-Files: po/hr.po
-Copyright: 2011, Miro  <mirozagreb@ubuntu-hr.org>
-License: GPL-1+
-
-Files: po/hu.po
-Copyright: 2011, Attila Zsigmond <spammy@freemail.hu>
-           2011, László Gyaraki <gyarakilaszlo@freemail.hu>
-License: GPL-1+
-
-Files: po/id.po
-Copyright: 2012, immux <iam.immux@gmail.com>
-License: GPL-1+
-
-Files: po/it.po
-Copyright: 2011, Bernardo Miguel Savone <bmsavone@gmail.com>
-           2011, Daniele Napolitano <dnax88@gmail.com>
-License: GPL-1+
-
-Files: po/ja.po
-Copyright: 2011, Masami Chikahiro <cmasa.z321@gmail.com>
-License: GPL-1+
-
-Files: po/ko.po
-Copyright: 2011, boram <boramism@gmail.com>
-License: GPL-1+
-
-Files: po/lt.po
-Copyright: 2011, Algimantas Margevičius <gymka@mail.ru>
-           2011, Algimantas Margevičius <margevicius.algimantas@gmail.com>
-           2011, ashai <arvydaspresent@gmail.com>
-License: GPL-1+
-
-Files: po/nl.po
-Copyright: 2011, sgrs <henkjan.kleinpoelhuis@hotmail.com>
-License: GPL-1+
-
-Files: po/pl.po
-Copyright: 2012, soee <kontakt@soee.pl>
-           2011, fims <msmolnik@fims.pl>
-           2011, Daniel  <dawiddaniel@gmail.com>
-License: GPL-1+
-
-Files: po/pt.po
-Copyright: 2011, carlosm <carlosmribeiro1@gmail.com>
-License: GPL-1+
-
-Files: po/pt_BR.po
-Copyright: 2011, Ricardo Junin <ricardoborges.jr@gmail.com>
-           2011, Rai Biason Toffoletto <raibtoffoletto@gmail.com>
-License: GPL-1+
-
-Files: po/ro.po
-Copyright: 2011, ygns <blackmas@gmail.com>
-           2011, CoolGoose <melipse@gmail.com>
-License: GPL-1+
-
-Files: po/ru.po
-Copyright: 2011, Dmitriy  <ravemusic85@gmail.com>
-           2011, Alexey Ivanov <alexey.ivanes@gmail.com>
-           2011, evamel <evamel@tut.by>
-License: GPL-1+
-
-Files: po/sk.po
-Copyright: 2011, kybiky <kybiky@gmail.com>
-           2011, Matej Moško <matej.mosko@gmail.com>
-           2011, mirek <mirek@host.sk>
-License: GPL-1+
-
-Files: po/sl.po
-Copyright: 2011, 2012,  Tadej Borovšak <tadeboro@gmail.com>
-License: GPL-1+
-
-Files: po/tr.po
-Copyright: 2011, zeugma <sunder67@hotmail.com>
-           2011, mehmet nur olcay <mnurolcay@gmail.com>
-           2011, sunder67 <sunder67@hotmail.com>
-License: GPL-1+
-
-Files: po/uk.po
-Copyright: 2011, Yarema aka Knedlyk <yupadmin@gmail.com>
-License: GPL-1+
-
-Files: po/zh_CN.po
-Copyright: 2012, imysl0 <imysl@qq.com>
+           2009-2011, Carlos Ribeiro <carlosmribeiro1@gmail.com>
 License: GPL-1+
 
 Files: debian/*
-Copyright: 2010, 2011, 2012, Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+Copyright: 2010-2013 Elías Alejandro Año Mendoza <ealmdz@gmail.com>
 License: GPL-1+
 
 License: GPL-1+
