@@ -1,3 +1,13 @@
+radiotray (0.7.3-2) unstable; urgency=low
+
+  * debian/control
+    + Bump Standards-Version to 3.9.6
+    + Canonicalize VCS-* fields
+  * debian/patches/02_compatibility_glib-2.41.patch: Added.(Closes: #762630)
+    + This allow fix the crash during startup because of new version of glib
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Thu, 25 Sep 2014 18:22:18 -0500
+
 radiotray (0.7.3-1) unstable; urgency=low
 
   * New upstream release (Closes: #703385)
