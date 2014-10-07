@@ -1,7 +1,8 @@
 Source: radiotray
 Section: sound
 Priority: optional
-Maintainer: Elías Alejandro Año Mendoza <ealmdz@gmail.com>
+Maintainer: Ubuntu Developers <ubuntu-devel-discuss@lists.ubuntu.com>
+XSBC-Original-Maintainer: Elías Alejandro Año Mendoza <ealmdz@gmail.com>
 Build-Depends: debhelper (>= 9), python (>= 2.6.6-9), python-gtk2 (>= 2.16.0),
  python-gobject (>= 2.18.0), python-notify (>= 0.1.1),
  python-gst0.10 (>= 0.10), python-dbus (>= 0.83.0), python-lxml (>= 2.1.5),
@@ -18,7 +19,7 @@ Depends: ${python:Depends}, ${misc:Depends}, python-gtk2 (>= 2.16.0),
  python-xdg, python-gobject (>= 2.18.0), python-notify (>= 0.1.1),
  python-gst0.10 (>= 0.10), python-glade2, python-lxml (>= 2.1.5),
  python-dbus (>= 0.83.0), gstreamer0.10-plugins-base (>= 0.10),
- gstreamer0.10-plugins-good, gstreamer0.10-plugins-ugly
+ gstreamer0.10-plugins-good, gstreamer0.10-plugins-ugly, python-appindicator
 Description: online radio streaming player
  This is a simple music streaming player that lives on the system tray.
  By clicking on the RadioTray icon, you'll be presented with a list of
