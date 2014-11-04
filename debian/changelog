@@ -1,3 +1,10 @@
+radiotray (0.7.3-3) unstable; urgency=low
+
+  * debian/control
+    + Add gstreamer0.10-plugins-bad dependency (Closes: #766059)
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Tue, 04 Nov 2014 09:28:31 -0500
+
 radiotray (0.7.3-2) unstable; urgency=low
 
   * debian/control
