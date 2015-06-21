@@ -1,3 +1,10 @@
+radiotray (0.7.3-4) unstable; urgency=low
+
+  * debian/control
+    + Updating to Gstreamer 1.x (Closes: #785877)
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Sun, 21 Jun 2015 12:46:10 -0500
+
 radiotray (0.7.3-3) unstable; urgency=low
 
   * debian/control
