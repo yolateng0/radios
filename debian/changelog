@@ -1,3 +1,15 @@
+radiotray (0.7.3-5) unstable; urgency=low
+
+  * debian/control
+    + Fixing GStreamer 1.x transition (Closes: #785877)
+  * debian/patches/03_upstream_repo.patch
+    + This allow update to GTK-3 and GStreamer 1.x
+  * debian/patches/04_gtk3_issues.patch
+    + This allow fix some issues for GTK-3.
+    + Thanks to Arnaud Rébillout <elboulangero@gmail.com> 
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Sun, 18 Oct 2015 20:24:45 -0500
+
 radiotray (0.7.3-4) unstable; urgency=low
 
   * debian/control
