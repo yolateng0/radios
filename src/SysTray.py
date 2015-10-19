@@ -46,6 +46,7 @@ from SysTrayGui import SysTrayGui
 from AppIndicatorGui import AppIndicatorGui
 from TooltipManager import TooltipManager
 from Context import Context
+from glib import glib_version
 
 import dbus
 import textwrap
@@ -182,8 +183,9 @@ class SysTray(object):
     
         
     def run(self):
-        gtk.gdk.threads_init()
-        gtk.main()
+		if glib_version	< (2, 41, 0):
+			gtk.gdk.threads_init()
+		gtk.main()
 
 
     
