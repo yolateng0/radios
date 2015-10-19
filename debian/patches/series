@@ -1,2 +1,4 @@
 01_share_copying.patch
 02_compatibility_glib-2.41.patch
+03_upstream_repo.patch
+04_gtk3_issues.patch
