@@ -20,7 +20,7 @@
 from events.EventSubscriber import EventSubscriber
 from events.EventManager import EventManager
 from Plugin import Plugin
-import gtk
+from gi.repository import Gtk
 from lib import utils
 from lib.common import SYSTEM_PLUGIN_PATH, USER_PLUGIN_PATH
 import os
@@ -69,6 +69,10 @@ class HistoryPlugin(Plugin):
         self.window.show()
 
     def on_close_clicked(self, widget):
+        self.window.hide()
+        return True
+
+    def on_delete_event(self, widget, event, data=None):
         self.window.hide()
         return True
 
