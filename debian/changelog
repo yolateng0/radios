@@ -1,3 +1,11 @@
+radiotray (0.7.3-6) unstable; urgency=medium
+
+  * debian/control
+    + Add python-xdg dependency (Closes: #814628)
+    + Bump Standards-Version to 3.9.8
+
+ -- Elías Alejandro Año Mendoza <ealmdz@gmail.com>  Mon, 04 Jul 2016 21:19:03 -0500
+
 radiotray (0.7.3-5) unstable; urgency=low
 
   * debian/control
