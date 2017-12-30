@@ -1,3 +1,10 @@
+radiotray (0.7.3-6ubuntu2) bionic; urgency=medium
+
+  * Depend on gir1.2-appindicator3-0.1 instead of python-appindicator
+    (since the app uses GObject Introspection since 0.7.3-5)
+
+ -- Jeremy Bicha <jbicha@ubuntu.com>  Sat, 30 Dec 2017 13:31:04 -0500
+
 radiotray (0.7.3-6ubuntu1) yakkety; urgency=low
 
   * Merge from Debian unstable.  Remaining changes:

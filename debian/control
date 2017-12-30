@@ -20,7 +20,7 @@ Depends: ${python:Depends}, ${misc:Depends}, gir1.2-gtk-3.0,
  python-gst-1.0 (>= 1.0), python-glade2, python-lxml (>= 2.1.5),
  python-dbus (>= 0.83.0), gstreamer1.0-plugins-base (>= 1.0),
  gstreamer1.0-plugins-good, gstreamer1.0-plugins-ugly,
- gstreamer1.0-plugins-bad, python-xdg, python-appindicator
+ gstreamer1.0-plugins-bad, python-xdg, gir1.2-appindicator3-0.1
 Description: online radio streaming player
  This is a simple music streaming player that lives on the system tray.
  By clicking on the RadioTray icon, you'll be presented with a list of
