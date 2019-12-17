@@ -1,3 +1,9 @@
+radiotray (0.7.3-6ubuntu3) focal; urgency=medium
+
+  * No-change rebuild to generate dependencies on python2.
+
+ -- Matthias Klose <doko@ubuntu.com>  Tue, 17 Dec 2019 12:45:13 +0000
+
 radiotray (0.7.3-6ubuntu2) bionic; urgency=medium
 
   * Depend on gir1.2-appindicator3-0.1 instead of python-appindicator
