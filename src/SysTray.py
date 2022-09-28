@@ -85,23 +85,36 @@ class SysTray(object):
         # config menu
 
         self.menu = gtk.Menu()
-        menu_item1 = gtk.MenuItem(_("Configure radios..."))
-        menu_item3 = gtk.MenuItem(_("About"))
-        menu_item2 = gtk.MenuItem(_("Quit"))
+        self.turnOff2 = gtk.MenuItem(_("Turned Off"))
+        self.turnOff2.connect('activate', self.on_turn_off)
+        self.turnOff2.set_sensitive(False)
+        separator = gtk.MenuItem()
+        menu_item1 = gtk.MenuItem(_("Configure Radios..."))
+        menu_item3 = gtk.ImageMenuItem(gtk.STOCK_ABOUT)
+        menu_item2 = gtk.ImageMenuItem(gtk.STOCK_QUIT)
+        menu_item4 = gtk.MenuItem(_("Reload Bookmarks"))
+        self.menu.append(self.turnOff2)
+        self.menu.append(separator)
         self.menu.append(menu_item1)
+        self.menu.append(menu_item4)
         self.menu.append(menu_item3)
         self.menu.append(menu_item2)
         menu_item1.show()
         menu_item2.show()
         menu_item3.show()
+        menu_item4.show()
+        self.turnOff2.show()
+        separator.show()
         menu_item1.connect('activate', self.on_preferences)
         menu_item2.connect('activate', self.on_quit)
         menu_item3.connect('activate', self.on_about)
+        menu_item4.connect('activate', self.reload_bookmarks)
 
         self.icon = gtk.status_icon_new_from_file(APP_ICON_OFF)
-        self.icon.set_tooltip_markup(_('<i>Idle</i>'))
+        self.icon.set_tooltip_markup(_("<i>Idle (vol: %s%%)</i>") % (self.mediator.getVolume()))
         self.icon.connect('button_press_event', self.button_press)
         self.icon.connect('scroll_event', self.scroll)
+
 
         # MediaKeys
         try:
@@ -164,17 +177,22 @@ class SysTray(object):
     def setStoppedState(self):
         self.turnOff.set_label(_('Turned Off'))
         self.turnOff.set_sensitive(False)
+        self.turnOff2.set_label(_('Turned Off'))
+        self.turnOff2.set_sensitive(False)
         self.icon.set_from_file(APP_ICON_OFF)
-        self.icon.set_tooltip_markup(_("<i>Idle</i>"))
+        self.icon.set_tooltip_markup(_("<i>Idle (vol: %s%%)</i>") % (self.mediator.getVolume()))
 
     def setPlayingState(self, radio):
         self.turnOff.set_label(C_('Turns off the current radio.', 'Turn Off "%s"') % radio)
         self.turnOff.set_sensitive(True)
+        self.turnOff2.set_label(C_('Turns off the current radio.', 'Turn Off "%s"') % radio)
+        self.turnOff2.set_sensitive(True)
         self.updateTooltip()
         self.icon.set_from_file(APP_ICON_ON)
 
     def setConnectingState(self, radio):
         self.turnOff.set_sensitive(True)
+        self.turnOff2.set_sensitive(True)
         self.icon.set_tooltip_markup(C_("Connecting to a music stream.", "Connecting to %s") % radio.replace("&", "&amp;"))
         self.icon.set_from_file(APP_ICON_CONNECT)
 
@@ -188,10 +206,13 @@ class SysTray(object):
         
         volume = self.mediator.getVolume()
 
-        if(songInfo):
-            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)\n<i>%s</i>") % (radio, volume, songInfo))
+        if self.mediator.isPlaying:
+            if(songInfo):
+                self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)\n<i>%s</i>") % (radio, volume, songInfo))
+            else:
+                self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)") % (radio, volume))
         else:
-            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)") % (radio, volume))
+            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "<i>Idle (vol: %s%%)</i>") % (volume))
 
     def update_radios(self):
 
@@ -205,22 +226,46 @@ class SysTray(object):
         self.radioMenu.append(separator)
         separator.show()
 
-        #add configured radios
+        # build menu
+        self.provider.walk_bookmarks(self.group_callback, self.bookmark_callback, self.radioMenu)
+        self.radioMenu.show_all()
 
-        for radio in self.provider.listRadioNames():
-
-            if radio.startswith("[separator-"):
-                separator = gtk.MenuItem()
-                self.radioMenu.append(separator)
-                separator.show()
-            else:
-                radio1 = gtk.MenuItem(radio)
-                self.radioMenu.append(radio1)
-                radio1.show()
-                radio1.connect('activate', self.on_start, radio)
-
-
-
+        
     def run(self):
         gtk.gdk.threads_init()
         gtk.main()
+
+
+    def group_callback(self, group_name, user_data):
+
+        new_user_data = None
+        
+        if group_name != 'root':
+            group = gtk.MenuItem(group_name)
+            user_data.append(group)  
+            new_user_data = gtk.Menu()
+            group.set_submenu(new_user_data)
+        else:
+            new_user_data = self.radioMenu
+            
+        return new_user_data
+
+
+    def bookmark_callback(self, radio_name, user_data):
+
+        if radio_name.startswith("[separator-"):
+            separator = gtk.MenuItem()
+            user_data.append(separator)
+            separator.show()
+        else:         
+            radio = gtk.MenuItem(radio_name)
+            radio.show()
+            radio.connect('activate', self.on_start, radio_name)
+            user_data.append(radio)
+
+            
+    def reload_bookmarks(self, data):
+        self.provider.loadFromFile()
+        self.update_radios()
+        self.mediator.notify(_("Bookmarks Reloaded"))
+        
