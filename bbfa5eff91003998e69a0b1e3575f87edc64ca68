@@ -1,0 +1,4 @@
+  * Merge from Debian unstable (LP: #1376229). Remaining changes:
+    - debian/patches/use-appindicators.patch: Patch config to use appindicator
+      by default.
+    - debian/control: Depend on python-appindicator.
