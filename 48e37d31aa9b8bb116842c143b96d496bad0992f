@@ -1,0 +1,6 @@
+  * New upstream release
+  * Added missing dependency (Closes: #612725)
+    + Thanks to Stefan Pavlov <spavlov@uni-svishtov.bg>
+  * Fixed typo in description (Closes: #616155)
+    + Thanks to Roth Robert <robert.roth.off@gmail.com>
+  * Switched debian/copyright to DEP-5
