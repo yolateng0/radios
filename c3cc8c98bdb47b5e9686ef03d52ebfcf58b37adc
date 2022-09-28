@@ -1,0 +1,7 @@
+  * New upstream release
+  * debian/control
+    + Bump Standards-Version to 3.9.3
+    + Added gstreamer0.10-plugins-good, gstreamer0.10-plugins-ugly under Depends
+  * debian/copyright
+    + Update format as in Debian Policy 3.9.3
+    + Added new copyright owners
