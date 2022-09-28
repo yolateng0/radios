@@ -1,0 +1,3 @@
+  * debian/control
+    + Add python-xdg dependency (Closes: #814628)
+    + Bump Standards-Version to 3.9.8
