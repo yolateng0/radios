@@ -38,6 +38,9 @@ from BookmarkConfiguration import BookmarkConfiguration
 from lib.common import APPNAME, APPVERSION, APP_ICON_ON, APP_ICON_OFF, APP_ICON_CONNECT
 from lib import i18n
 from about import AboutDialog
+from lib.utils import html_escape
+
+import dbus
 
 class OneWindow(object):
     def __init__(self, dialog_class):
@@ -98,13 +101,49 @@ class SysTray(object):
         self.icon = gtk.status_icon_new_from_file(APP_ICON_OFF)
         self.icon.set_tooltip_markup(_('<i>Idle</i>'))
         self.icon.connect('button_press_event', self.button_press)
+        self.icon.connect('scroll_event', self.scroll)
+
+        # MediaKeys
+        try:
+            self.bus = dbus.SessionBus()
+            self.bus_object = self.bus.get_object('org.gnome.SettingsDaemon', '/org/gnome/SettingsDaemon/MediaKeys')
+
+            self.bus_object.connect_to_signal('MediaPlayerKeyPressed', self.handle_mediakey)
+        except:
+            print "Could not bind to Gnome for Media Keys"
+
+    def scroll(self,widget, event):
+        if event.direction == gtk.gdk.SCROLL_UP:
+            self.mediator.volume_up()
+            
+        if event.direction == gtk.gdk.SCROLL_DOWN:
+            self.mediator.volume_down()
 
     def button_press(self,widget,event):
+
+        if event.button == 2:
+            if (self.mediator.isPlaying):
+                self.mediator.stop()
+            else:
+                if self.mediator.currentRadio:
+                    self.mediator.play(self.mediator.currentRadio)
+            return
 
         if(event.button == 1):
             self.radioMenu.popup(None, None, gtk.status_icon_position_menu, 0, event.get_time(), widget)
         else:
             self.menu.popup(None, None, gtk.status_icon_position_menu, 2, event.get_time(), widget)
+
+    def handle_mediakey(self, *mmkeys):
+        for key in mmkeys:
+            if key == "Play":
+                if (self.mediator.isPlaying):
+                    self.mediator.stop()
+                elif self.mediator.currentRadio:
+                    self.mediator.play(self.mediator.currentRadio)
+            elif key == "Stop":
+                if (self.mediator.isPlaying):
+                    self.mediator.stop()
 
     def on_preferences(self, data):
         config = BookmarkConfiguration(self.provider, self.update_radios)
@@ -131,21 +170,28 @@ class SysTray(object):
     def setPlayingState(self, radio):
         self.turnOff.set_label(C_('Turns off the current radio.', 'Turn Off "%s"') % radio)
         self.turnOff.set_sensitive(True)
-        if(self.mediator.getCurrentMetaData() and len(self.mediator.getCurrentMetaData()) > 0):
-            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played.", "Playing <b>%s</b>\n<i>%s</i>") % (radio, self.mediator.getCurrentMetaData()))
-        else:
-            self.icon.set_tooltip_markup(C_("Informs what radio is being played.", "Playing <b>%s</b>") % radio)
+        self.updateTooltip()
         self.icon.set_from_file(APP_ICON_ON)
 
     def setConnectingState(self, radio):
         self.turnOff.set_sensitive(True)
-        self.icon.set_tooltip_markup(C_("Connecting to a music stream.", "Connecting to %s") % radio)
-        #self.icon.set_from_file(APP_ICON_CONNECT)
+        self.icon.set_tooltip_markup(C_("Connecting to a music stream.", "Connecting to %s") % radio.replace("&", "&amp;"))
+        self.icon.set_from_file(APP_ICON_CONNECT)
 
-    def updateRadioMetadata(self, data):
-        print self.mediator.getCurrentRadio()
-        print data
-        self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b>\n<i>%s</i>") % (self.mediator.getCurrentRadio(), data))
+
+    def updateTooltip(self):
+        radio = html_escape(self.mediator.getCurrentRadio())
+
+        songInfo = None
+        if(self.mediator.getCurrentMetaData() and len(self.mediator.getCurrentMetaData()) > 0):
+            songInfo = html_escape(self.mediator.getCurrentMetaData())
+        
+        volume = self.mediator.getVolume()
+
+        if(songInfo):
+            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)\n<i>%s</i>") % (radio, volume, songInfo))
+        else:
+            self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%)") % (radio, volume))
 
     def update_radios(self):
 
@@ -163,10 +209,15 @@ class SysTray(object):
 
         for radio in self.provider.listRadioNames():
 
-            radio1 = gtk.MenuItem(radio)
-            self.radioMenu.append(radio1)
-            radio1.show()
-            radio1.connect('activate', self.on_start, radio)
+            if radio.startswith("[separator-"):
+                separator = gtk.MenuItem()
+                self.radioMenu.append(separator)
+                separator.show()
+            else:
+                radio1 = gtk.MenuItem(radio)
+                self.radioMenu.append(radio1)
+                radio1.show()
+                radio1.connect('activate', self.on_start, radio)
 
 
 
