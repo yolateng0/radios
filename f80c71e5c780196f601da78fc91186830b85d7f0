@@ -1,0 +1,5 @@
+  * debian/control
+    + Bump Standards-Version to 3.9.6
+    + Canonicalize VCS-* fields
+  * debian/patches/02_compatibility_glib-2.41.patch: Added.(Closes: #762630)
+    + This allow fix the crash during startup because of new version of glib
