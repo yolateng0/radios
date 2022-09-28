@@ -1,0 +1,2 @@
+  * debian/control
+    + Updating to Gstreamer 1.x (Closes: #785877)
