@@ -1,0 +1,2 @@
+  * debian/control
+    + Add gstreamer0.10-plugins-bad dependency (Closes: #766059)
