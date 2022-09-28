@@ -1,0 +1,2 @@
+  * Depend on gir1.2-appindicator3-0.1 instead of python-appindicator
+    (since the app uses GObject Introspection since 0.7.3-5)
