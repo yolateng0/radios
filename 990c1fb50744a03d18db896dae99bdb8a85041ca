@@ -1,0 +1,3 @@
+  * Merge from debian testing, remaining changes:
+    - patch config to use appindicator by default
+    - depend on python-appindicator
