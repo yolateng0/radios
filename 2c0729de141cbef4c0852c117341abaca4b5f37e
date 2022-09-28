@@ -1,0 +1,8 @@
+  * New upstream release (Closes: #703385)
+  * Bump debhelper to 9
+  * Override dh_installchangelogs to install
+    the NEWS file as changelog
+  * debian/control
+    + Bump Standards-Version to 3.9.4
+  * debian/copyright
+    + Added new copyright owners
