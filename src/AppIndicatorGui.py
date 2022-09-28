@@ -18,7 +18,7 @@
 #
 ##########################################################################
 import sys
-from lib.common import APPNAME, APPVERSION, APP_ICON_ON, APP_ICON_OFF, APP_ICON_CONNECT, APP_INDICATOR_ICON_ON, APP_INDICATOR_ICON_OFF
+from lib.common import APPNAME, APPVERSION, APP_ICON_ON, APP_ICON_OFF, APP_ICON_CONNECT, APP_INDICATOR_ICON_ON, APP_INDICATOR_ICON_OFF, APP_INDICATOR_ICON_CONNECT, IMAGE_PATH
 try:
     import gtk
     import gtk.glade
@@ -43,14 +43,14 @@ class AppIndicatorGui:
 
         try:            
             import appindicator
-            self.app_indicator = appindicator.Indicator(APPNAME, APP_INDICATOR_ICON_ON , appindicator.CATEGORY_APPLICATION_STATUS)
+            self.app_indicator = appindicator.Indicator(APPNAME, APP_INDICATOR_ICON_OFF , appindicator.CATEGORY_APPLICATION_STATUS)
             self.app_indicator.set_status(appindicator.STATUS_ACTIVE)
         except Exception as e:
             self.log.debug(e)
             self.log.warn("Failed to create an Application Indicator!")
             self.app_indicator = None
 
-        
+        self.app_indicator.set_icon_theme_path(IMAGE_PATH)
         self.turnOnOff = None
         self.metadata_menu_item = None
         self.perferences_submenu = None
@@ -80,15 +80,15 @@ class AppIndicatorGui:
             self.metadata_menu_item = gtk.MenuItem("Idle", False)
             self.metadata_menu_item.set_sensitive(False)
         
-#        if self.sleep_timer_menu_item == None:                        
-#            self.sleep_timer_menu_item = gtk.CheckMenuItem(_("Sleep Timer"))
+        # if self.sleep_timer_menu_item == None:                        
+        #     self.sleep_timer_menu_item = gtk.CheckMenuItem(_("Sleep Timer"))
         
         if self.preferences_menu == None:
             self.preferences_menu = gtk.ImageMenuItem(gtk.STOCK_PREFERENCES)                
         
         menu_config_radios = gtk.MenuItem(_("Configure Radios..."))
         menu_reload_bookmarks = gtk.MenuItem(_("Reload Bookmarks"))
-	menu_config_plugin = gtk.MenuItem(_("Configure Plugins..."))
+        menu_config_plugin = gtk.MenuItem(_("Configure Plugins..."))
         #Check bookmarks file status
         menu_config_radios.set_sensitive(self.provider.isBookmarkWritable())
 
@@ -120,11 +120,11 @@ class AppIndicatorGui:
         # plugins submenu
         menu_plugins_item = gtk.MenuItem("Plugins", False)
         self.menu_plugins = gtk.Menu()
-	self.menu_plugins.append(menu_config_plugin)
-	self.menu_plugins.append(gtk.MenuItem())	#add separator
-	menu_plugins_item.set_submenu(self.menu_plugins)
-	
-	menu.append(menu_plugins_item)
+        self.menu_plugins.append(menu_config_plugin)
+        self.menu_plugins.append(gtk.MenuItem())	#add separator
+        menu_plugins_item.set_submenu(self.menu_plugins)
+
+        menu.append(menu_plugins_item)
 
         menu_about = gtk.ImageMenuItem(gtk.STOCK_ABOUT)
         menu_quit = gtk.ImageMenuItem(gtk.STOCK_QUIT)        
@@ -134,6 +134,19 @@ class AppIndicatorGui:
         menu.append(menu_quit)
 
         menu.show_all()
+        
+        try:
+            self.app_indicator.connect("scroll-event", self.app_indicator_scroll)
+        except:
+            # not available in this version of app indicator
+            self.log.info("App indicator scroll events are not available.")
+
+
+    def app_indicator_scroll(self, indicator, delta, direction):
+        if direction == 0:
+            self.mediator.volume_up()
+        else:
+            self.mediator.volume_down()
 
 
     def update_radios(self):
@@ -197,7 +210,7 @@ class AppIndicatorGui:
             station = data['station']
             self.turnOnOff.set_sensitive(True)
             self.turnOnOff.set_label(C_('Turns off the current radio.', 'Turn Off "%s"') % station)
-            
+            self.app_indicator.set_icon(APP_INDICATOR_ICON_CONNECT)
 
 
     def setTooltip(self, text):
@@ -205,7 +218,6 @@ class AppIndicatorGui:
 
     def getCommonTooltipData(self):
 
-        radio = self.mediator.getContext().station
         songInfo = self.mediator.getContext().getSongInfo()
         volume = self.mediator.getVolume()
 
