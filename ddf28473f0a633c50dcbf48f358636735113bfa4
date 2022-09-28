@@ -1,0 +1,15 @@
+  * New upstream release
+  * Removed debian/pyversions
+  * Bump debhelper to 8
+  * Use dh_python2 instead of pysupport
+  * Upstream fixed fails to load bookmarks
+    from version 0.6 (Closes: #604898)
+  * debian/control
+    + Bump Standard-Version to 3.9.2
+    + Added python-glade2 under Depends
+  * debian/rules
+    + Set HOME to /nonexistent to avoid build fails 
+      under some architectures
+  * debian/copyright
+    + Updated to DEP-5 rev 174
+    + Update copyright years
