@@ -1,0 +1,2 @@
+  * use appindicator by default (LP: #850270)
+    - depend on python-appindicator
