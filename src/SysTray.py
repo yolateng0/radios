@@ -39,6 +39,7 @@ from lib.common import APPNAME, APPVERSION, APP_ICON_ON, APP_ICON_OFF, APP_ICON_
 from lib import i18n
 from about import AboutDialog
 from lib.utils import html_escape
+from GuiChooserConfiguration import GuiChooserConfiguration
 
 import dbus
 import textwrap
@@ -68,7 +69,7 @@ def about_dialog(parent=None):
 
 class SysTray(object):
 
-    def __init__(self, mediator, provider, log, cfg_provider):
+    def __init__(self, mediator, provider, log, cfg_provider, default_cfg_provider):
 
         self.version = APPVERSION
         self.mediator = mediator
@@ -90,14 +91,26 @@ class SysTray(object):
             
         self.ignore_toggle = False
 
-        # application indicator
-        self.app_indicator_enabled = self.cfg_provider.getConfigValue("enable_application_indicator_support")        
-        if self.app_indicator_enabled == None:
+        # execute gui chooser
+        self.gui_engine = self.cfg_provider.getConfigValue("gui_engine")
+        if(self.gui_engine == None):
+            self.gui_engine = default_cfg_provider.getConfigValue("gui_engine")
+ 
+        if(self.gui_engine == None or self.gui_engine == "chooser"):
+            print "show chooser"
+            chooser = GuiChooserConfiguration()
+            self.gui_engine = chooser.run()
+
+        self.cfg_provider.setConfigValue("gui_engine", self.gui_engine)
+
+
+
+
+        if self.gui_engine == "appindicator":
+            self.app_indicator_enabled  = True
+        else:
             self.app_indicator_enabled = False
-            self.cfg_provider.setConfigValue("enable_application_indicator_support", "false")
-        else:            
-            self.app_indicator_enabled = (self.app_indicator_enabled == "true")
-        
+
         self.app_indicator_use_theme = self.cfg_provider.getConfigValue("enable_application_indicator_theme_support")
         if self.app_indicator_use_theme == None:
             self.app_indicator_use_theme = False
@@ -129,9 +142,9 @@ class SysTray(object):
                 self.turnOnOff.set_sensitive(False)
                 self.turnOnOff2.set_sensitive(False)
             else:
-                self.turnOnOff = gtk.MenuItem(_("Turn On \"%s\"" % self.mediator.currentRadio), False)
+                self.turnOnOff = gtk.MenuItem(_('Turn On "%s"') % self.mediator.currentRadio, False)
                 self.turnOnOff.set_sensitive(True)
-                self.turnOnOff2 = gtk.MenuItem(_("Turn On \"%s\"" % self.mediator.currentRadio), False)                
+                self.turnOnOff2 = gtk.MenuItem(_('Turn On "%s"') % self.mediator.currentRadio, False)                
                 self.turnOnOff2.set_sensitive(True)
             
             self.turnOnOff.connect('activate', self.on_turn_on_off)
@@ -186,8 +199,13 @@ class SysTray(object):
             self.build_app_indicator_menu(self.radioMenu)
             self.app_indicator.set_menu(self.radioMenu)
             self.updateTooltip()
-            
 
+            try:
+                self.app_indicator.connect("scroll-event", self.app_indicator_scroll)
+            except:
+                # not available in this version of app indicator
+                print "Volume mouse scroll events not available."
+            
         # MediaKeys
         try:
             self.bus = dbus.SessionBus()
@@ -196,6 +214,12 @@ class SysTray(object):
             self.bus_object.connect_to_signal('MediaPlayerKeyPressed', self.handle_mediakey)
         except:
             print "Could not bind to Gnome for Media Keys"
+
+    def app_indicator_scroll(self, indicator, delta, direction):
+        if direction == 0:
+            self.mediator.volume_up()
+        else:    
+            self.mediator.volume_down()
 
     def scroll(self,widget, event):
         if event.direction == gtk.gdk.SCROLL_UP:
@@ -266,7 +290,7 @@ class SysTray(object):
             
             self.sleep_timer_id = None
             self.mediator.stop()
-            self.mediator.notify("Sleep timer expired")
+            self.mediator.notify(_("Sleep timer expired"))
             self.updateTooltip()                                            
             return False
         
@@ -305,20 +329,20 @@ class SysTray(object):
         self.min_to_sleep = interval
         self.min_to_sleep_selected = interval        
         if display_msg:        
-            self.mediator.notify(str(interval) + " minute sleep timer started")            
+            self.mediator.notify(_("%s minute sleep timer started") % str(interval))
     
     def stop_sleep_timer(self, display_msg):
         gobject.source_remove(self.sleep_timer_id)
         self.sleep_timer_id = None  
         if display_msg:                   
-            self.mediator.notify("Sleep timer stopped")
+            self.mediator.notify(_("Sleep timer stopped"))
     
     def setStoppedState(self):
         if not self.mediator.currentRadio:        
             self.turnOnOff.set_label(_('Turned Off'))
             self.turnOnOff.set_sensitive(False)
         else:
-            self.turnOnOff.set_label(_('Turn On "%s"' % self.mediator.currentRadio))
+            self.turnOnOff.set_label(_('Turn On "%s"') % self.mediator.currentRadio)
             self.turnOnOff.set_sensitive(True)
                                 
         if not self.app_indicator:
@@ -326,7 +350,7 @@ class SysTray(object):
                 self.turnOnOff2.set_label(_('Turned Off'))
                 self.turnOnOff2.set_sensitive(False)
             else:
-                self.turnOnOff2.set_label(_('Turn On "%s"' % self.mediator.currentRadio))
+                self.turnOnOff2.set_label(_('Turn On "%s"') % self.mediator.currentRadio)
                 self.turnOnOff2.set_sensitive(True)
                 
             self.icon.set_from_file(APP_ICON_OFF)
@@ -370,7 +394,7 @@ class SysTray(object):
         volume = self.mediator.getVolume()
         sleep_timer_info = ""
         if self.sleep_timer_id != None:
-            sleep_timer_info = ", sleep: " + str(self.min_to_sleep) + "min"
+            sleep_timer_info = _(', sleep: %s min') % str(self.min_to_sleep)
         
         if self.mediator.isPlaying:
             if(songInfo):
@@ -391,12 +415,12 @@ class SysTray(object):
                 if not self.app_indicator:
                     self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Playing <b>%s</b> (vol: %s%%%s)") % (radio, volume, sleep_timer_info))
                 else:                    
-                    self.metadata_menu_item.set_label("Playing (vol: %s%%%s)" % (volume, sleep_timer_info))
+                    self.metadata_menu_item.set_label(_("Playing (vol: %s%%%s)") % (volume, sleep_timer_info))
         else:
             if not self.app_indicator:
-                self.icon.set_tooltip_markup(C_("Informs what radio and music is being played as a tooltip.", "Idle (vol: %s%%%s)") % (volume, sleep_timer_info))
+                self.icon.set_tooltip_markup(C_("Informs Radiotray is idle as a tooltip.", "Idle (vol: %s%%%s)") % (volume, sleep_timer_info))
             else:                
-                self.metadata_menu_item.set_label("Idle (vol: %s%%%s)" % (volume, sleep_timer_info))              
+                self.metadata_menu_item.set_label(C_("Informs Radiotray is idle as a tooltip.", "Idle (vol: %s%%%s)") % (volume, sleep_timer_info))              
 
     def update_radios(self):
 
@@ -420,7 +444,6 @@ class SysTray(object):
         
         
     def run(self):
-        gtk.gdk.threads_init()
         gtk.main()
 
 
@@ -462,13 +485,13 @@ class SysTray(object):
 
         gtk.gdk.threads_enter()
 
-        dialog = gtk.Dialog("Edit Sleep Timer", None, gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
+        dialog = gtk.Dialog(_("Edit Sleep Timer"), None, gtk.DIALOG_MODAL | gtk.DIALOG_DESTROY_WITH_PARENT,
                             (gtk.STOCK_CANCEL, gtk.RESPONSE_REJECT, gtk.STOCK_OK, gtk.RESPONSE_ACCEPT))
                         
         entry = gtk.Entry(4)       
         entry.set_text(str(default_value)) 
         hbox = gtk.HBox()
-        hbox.pack_start(gtk.Label("Minutes:"), False, 5, 5)
+        hbox.pack_start(gtk.Label(_("Minutes:")), False, 5, 5)
         hbox.pack_end(entry, True, True, 5)
         dialog.vbox.pack_end(hbox, True, True, 20)
         dialog.set_icon_from_file(APP_ICON_ON)
@@ -497,7 +520,7 @@ class SysTray(object):
                 self.turnOnOff = gtk.MenuItem(_("Turned Off"), False)
                 self.turnOnOff.set_sensitive(False)
             else:
-                self.turnOnOff = gtk.MenuItem(_("Turn On \"%s\"" % self.mediator.currentRadio), False)
+                self.turnOnOff = gtk.MenuItem(_('Turn On "%s"') % self.mediator.currentRadio, False)
                 self.turnOnOff.set_sensitive(True)
                 
             self.turnOnOff.connect('activate', self.on_turn_on_off)
@@ -505,7 +528,7 @@ class SysTray(object):
             
         # stream metadata info
         if self.metadata_menu_item == None:
-            self.metadata_menu_item = gtk.MenuItem("Idle", False)
+            self.metadata_menu_item = gtk.MenuItem(_("Idle"), False)
             self.metadata_menu_item.set_sensitive(False)
         
         if self.sleep_timer_menu_item == None:                        
