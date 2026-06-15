@@ -1,30 +1,20 @@
-RadioTray 0.7.3
-===============
+# Radios — lecteur léger de webradios (GTK3 + GStreamer)
 
-This is a simple music streaming player that lives on the system tray. By clicking on the RadioTray icon, 
-you'll be presented with a list of pre-configured online radios. By selecting one of those radios, it 
-will start playing.
+But
+- Lire des flux radio en direct, choisir la meilleure qualité disponible.
+- Respect de la vie privée : pas d’analytics, pas d’upload de métadonnées, aucune information personnelle stockée.
 
-Right now, Radio Tray bundles with pre-configured radios. But you can and should add more manually.
-Adding online radios to the list is very simple. By right-clicking the RadioTray icon and selecting 
-"Config radios...", you may add the name and URL of an online radio.
-This version allows you to add direct URLs (to media streams or files) and URLs pointing at playlist formats (pls, m3u, asx, wax, wvx).
+Installation
+- Sur Debian/Ubuntu :
+  sudo apt update
+  sudo apt install -y python3-gi gir1.2-gtk-3.0 gir1.2-gstreamer-1.0 gstreamer1.0-plugins-base gstreamer1.0-plugins-good
 
+- Avec pip (si nécessaire) :
+  pip3 install -r requirements.txt
 
+Usage
+- Lancer : python3 radios.py
+- Éditer la liste de stations : stations.json
 
-RadioTray was written in Python and uses gtk and gstreamer libraries (you'll need these to run RadioTray).
-
-To run RadioTray, you should run ./radiotray from the extracted tarball.
-
-To install, you can run "python setup.py install". Note: there is no uninstall script.
-
-
-Authors & Acknowlegements
--------------------------
-
-RadioTray was written by Carlos Ribeiro <carlosmribeiro1@gmail.com>. RadioTray is Copyright (c) 2009, 
-2010 by Carlos Ribeiro <carlosmribeiro1@gmail.com>; it is distributed under the GNU General Public 
-License, see COPYING for details.
-
-Radio Tray icon is a GPL icon made by WooThemes
-http://www.woothemes.com/2009/02/wp-woothemes-ultimate-icon-set-first-release/
+Contribuer
+- Ajoute de nouvelles stations dans stations.json (id, name, sources[].url, optional bitrate).
